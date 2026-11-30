@@ -54,10 +54,11 @@ Work commits and deploys incrementally — at least once per story — through t
 
 ### 1. Add the resource catalog and a Resources page [sc-630]
 
-Port the typed catalog from the prototype into `src/content/resources.ts`, using the existing chronology book ids. Add
-`/resources`: intro, attribution to Dennis Sergent with a link to sergentresults.com, every resource (title, topic,
-related books, description), and `Not yet available` where there is no permitted PDF yet. Add a `Resources` nav item.
-Add `/resources` to the smoke tests. Add sergentresults.com to the external link check.
+See [sc-630](sc-630-resource-catalog-and-page.md). Port the typed catalog from the prototype into
+`src/content/resources.ts`, using the existing chronology book ids. Add `/resources`: intro, attribution to Dennis
+Sergent with a link to sergentresults.com, every resource (title, topic, related books, description), and
+`Not yet available` where there is no permitted PDF yet. Add a `Resources` nav item. Add `/resources` to the smoke
+tests. Add sergentresults.com to the external link check.
 
 ### 2. Search and filter resources by title, book, and topic [sc-631]
 
