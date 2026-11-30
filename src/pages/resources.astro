@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import {
+  attributionUrl,
+  permittedFiles,
+  resourceBooks,
+  resourceSources,
+  resources,
+} from '../content/resources';
+import '../styles/resources.css';
+
+const listed = [...resources].sort((a, b) => a.title.localeCompare(b.title));
+
+function bookTitle(id: string) {
+  return resourceBooks.find((book) => book.id === id)?.title ?? id;
+}
+---
+
+<BaseLayout
+  title="Resources — The Profound Book Club"
+  description="Explore companion presentations, tools, and selected readings connected to our books, organized by book and topic."
+>
+  <Nav homeAnchors={false} />
+  <main id="top" class="resources-page">
+    <section>
+      <div class="section-header resources-heading">
+        <span class="section-number">§ COMPANION MATERIALS</span>
+        <h1 class="section-title">
+          Resources <span class="italic">— for deeper inquiry</span>
+        </h1>
+      </div>
+      <div class="resources-intro">
+        <p class="chronology-intro">
+          Perspectives, presentations, and practical tools connected to the books we explore
+          together.
+        </p>
+        <p class="resources-note">
+          Book connections are suggested pairings. Descriptions are editorial notes based on the
+          supplied titles; documents will be linked as sharing permission and files are confirmed.
+        </p>
+        <p class="resources-sources">
+          Sources:{' '}
+          {resourceSources.map((source, index) => (
+            <>
+              {index > 0 ? ' · ' : ''}
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                {source.name}
+              </a>
+            </>
+          ))}
+        </p>
+      </div>
+
+      <div class="resource-list">
+        {listed.map((resource) => {
+          const files = permittedFiles(resource);
+          const creditHref = resource.attributionUrl ?? attributionUrl;
+          return (
+            <article class="resource-row">
+              <div class="resource-body">
+                <p class="resource-topic-label">{resource.topics.join(' · ')}</p>
+                <h2>{resource.title}</h2>
+                <p class="resource-attribution">
+                  {resource.hosting ? (
+                    <>
+                      By {resource.attribution}
+                      <br />
+                      PDF hosted by{' '}
+                      <a href={resource.hosting.url} target="_blank" rel="noopener noreferrer">
+                        {resource.hosting.name}
+                      </a>
+                    </>
+                  ) : (
+                    <a href={creditHref} target="_blank" rel="noopener noreferrer">
+                      {resource.attribution}
+                    </a>
+                  )}
+                </p>
+                {resource.description && <p class="resource-description">{resource.description}</p>}
+                <div class="resource-related">
+                  <span>Related books</span>
+                  {resource.bookIds.map((id) => (
+                    <span class="resource-related-book">{bookTitle(id)}</span>
+                  ))}
+                </div>
+              </div>
+              <div class="resource-files">
+                {files.length ? (
+                  files.map((file) => (
+                    <a
+                      class="resource-download"
+                      href={file.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open {file.format}
+                    </a>
+                  ))
+                ) : (
+                  <span class="resource-unavailable">Not yet available</span>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="resources-back">
+        <a class="resources-back-link" href="/">
+          &larr; Back to the home page
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

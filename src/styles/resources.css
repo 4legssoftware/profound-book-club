@@ -1,0 +1,209 @@
+.resources-page {
+  padding-top: 8rem;
+  min-height: 100vh;
+}
+
+.resources-heading {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.resources-heading .section-title {
+  font-size: 3.25rem;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+.resources-intro {
+  max-width: 52rem;
+  margin-bottom: 3rem;
+}
+
+.resources-intro .chronology-intro {
+  margin-bottom: 1.25rem;
+  max-width: 48rem;
+}
+
+.resources-note {
+  color: var(--ink-mute);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.resources-sources {
+  margin: 1.1rem 0 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.resources-sources a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  transition: color 0.2s ease;
+}
+
+.resources-sources a:hover {
+  color: var(--accent);
+}
+
+.resource-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  gap: 1.5rem;
+  border-top: 1px solid var(--rule);
+  padding: 2rem 0;
+}
+
+.resource-topic-label {
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  margin: 0 0 0.5rem;
+}
+
+.resource-body h2 {
+  font-family: 'Fraunces', serif;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.resource-attribution {
+  color: var(--ink-mute);
+  font-size: 0.8rem;
+  margin: 0 0 1rem;
+}
+
+.resource-attribution a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+.resource-attribution a:hover {
+  color: var(--accent);
+}
+
+.resource-description {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  margin: 0 0 1rem;
+  max-width: 48rem;
+}
+
+.resource-related {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.resource-related > span:first-child {
+  color: var(--ink-mute);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+}
+
+.resource-related-book {
+  color: var(--ink-soft);
+  font-family: 'Fraunces', serif;
+  font-size: 0.95rem;
+}
+
+.resource-files {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+}
+
+.resource-unavailable {
+  color: var(--ink-mute);
+  font-size: 0.8rem;
+}
+
+.resource-download {
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  padding: 0.55rem 0.85rem;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.resource-download:hover {
+  color: var(--accent-deep);
+  border-color: var(--accent);
+}
+
+.resources-back {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.resources-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    gap 0.3s ease;
+}
+
+.resources-back-link:hover {
+  color: var(--accent);
+  gap: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .resources-page section {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .resources-heading .section-title {
+    font-size: 2.25rem;
+  }
+
+  .resources-heading .section-title .italic {
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  .resource-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .resource-files {
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .resource-body h2 {
+    font-size: 1.4rem;
+  }
+}

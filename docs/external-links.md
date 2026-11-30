@@ -1,16 +1,17 @@
 # External links
 
 Visitor-facing `http` and `https` links in the built site, and the check that they stay active and current.
-Collected from `dist/` after `pnpm run build` (`index.html`, `conversations/index.html`, `404.html`). The set below
-was first collected on 14 Oct 2026. The current-book PDF was added on 29 Oct 2026. The 4 Legs Software post was
-added on 3 Nov 2026.
+Collected from `dist/` after `pnpm run build` (`index.html`, `conversations/index.html`, `resources/index.html`,
+`404.html`). The set below was first collected on 14 Oct 2026. The current-book PDF was added on 29 Oct 2026. The 4
+Legs Software post was added on 3 Nov 2026. The Resources attribution link was added on 30 Nov 2026.
 
 The check is a small TypeScript script plus one pipeline job. A plain GET is enough for every link below.
 
 ## Visitor links
 
-Fifteen links. Home renders the three newest reviews, the three Of Interest cards, and the current-book PDF.
-`/conversations` renders all eleven reviews. No other external visitor link appears in the built HTML.
+Seventeen links. Home renders the three newest reviews, the three Of Interest cards, and the current-book PDF.
+`/conversations` renders all eleven reviews. `/resources` credits The Sergent Results Group and SPC Press, and links
+the Germ Theory PDF when permitted. No other external visitor link appears in the built HTML.
 
 ### Reviews
 
@@ -57,15 +58,27 @@ checked for **active** only.
 - In Their Own Words  
   https://podcast.deming.org/
 
+### Resources
+
+Source `src/content/resources.ts` and `src/pages/resources.astro`. Page `/resources`. Checked for **active** only.
+Sergent Results Group is the intro Sources link and each Sergent row attribution. SPC Press & Dr. Donald J. Wheeler is
+the other intro Sources link and the Germ Theory "PDF hosted by" link on `/resources`.
+
+- The Sergent Results Group  
+  https://www.sergentresults.com/
+- SPC Press & Dr. Donald J. Wheeler  
+  https://www.spcpress.com/
+
 ### Current book
 
 Source `src/content/currentBook.ts`. Page `/` only. Checked for **active** only. Week 8 and the resource title share
-one URL. The attribution line is not a link.
+one URL. The attribution line is not a link. `/resources` also links the same PDF via Open PDF.
 
 | Page | Label |
 | ---- | ----- |
 | `/` | Related reading · The Germ Theory of Management · Myron Tribus |
 | `/` | The Germ Theory of Management |
+| `/resources` | Open PDF · The Germ Theory of Management |
 
 - https://www.spcpress.com/ink/pdf/Germ-Theory-of-Management.pdf
 
@@ -74,10 +87,10 @@ one URL. The attribution line is not a link.
 | What | Where in the build | Reason |
 | ---- | ------------------ | ------ |
 | `mailto:robert.park+profound@4legssoftware.com` | `/` only. Built href is percent-encoded. Label: Get in Touch | Not an http(s) page |
-| `https://schema.org` | JSON-LD `@context` on `/`, `/conversations`, and `/404` | Vocabulary id, not a visitor page |
+| `https://schema.org` | JSON-LD `@context` on `/`, `/conversations`, `/resources`, and `/404` | Vocabulary id, not a visitor page |
 | `https://fonts.googleapis.com`, `https://fonts.gstatic.com`, and the Google Fonts CSS `href` | `<head>` of every page | Stylesheet and preconnect |
 | `http://www.w3.org/2000/svg` | Hero SVG markup | XML namespace |
-| `/`, `/conversations`, `/#…`, `#…`, `/favicon.svg`, `/_astro/…` | Nav, chronology, review **Re:** lines, 404, stylesheets | Our site. `smoke-test` covers the deployed pages |
+| `/`, `/conversations`, `/resources`, `/#…`, `#…`, `/favicon.svg`, `/_astro/…` | Nav, chronology, review **Re:** lines, 404, stylesheets | Our site. `smoke-test` covers the deployed pages |
 
 `astro.config.mjs` sets `site` to `https://profound-book-club.org`. Also exclude any absolute URL on that host, `www`,
 `stage`, or `dev`.

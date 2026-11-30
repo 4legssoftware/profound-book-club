@@ -19,8 +19,9 @@ page that lists every resource. Add a `Resources` item to the nav.
 - [ ] `src/content/resources.ts` holds a typed, static catalog (id, title, attribution, description, related book ids,
       topics, files), using the existing chronology book ids
 - [ ] Each file has a `permitted` flag. Only permitted files with a URL ever get a link
-- [ ] `/resources` shows an intro, credits Dennis Sergent / The Sergent Results Group with a link to
-      sergentresults.com, and lists every resource (title, topic, related books, description)
+- [ ] `/resources` shows an intro with Sources links for The Sergent Results Group and SPC Press, credits each row
+      (including Germ Theory as Myron Tribus · SPC Press), and lists every resource (title, topic, related books,
+      description)
 - [ ] Resources with no permitted PDF read `Not yet available`
 - [ ] The nav has a `Resources` item that goes to `/resources`
 - [ ] The page has its own title and description, and a link back to the home page, matching `/conversations`
@@ -91,11 +92,11 @@ visual system.
    pairings as in the prototype.
 3. **Unavailable entries** — Decided by acceptance criteria: show entries without a permitted PDF as
    `Not yet available` (prototype behavior). Do not hide them.
-4. **Germ Theory and non-Sergent sources** — Decided: include `germ-theory-of-management` in the catalog with its
-   permitted SPC Press PDF. Author credit is Myron Tribus; SPC Press is credited **only as the host** (link to the
-   PDF / press site), not as a parallel companion-materials source beside Dennis Sergent. The page intro credits
-   Dennis Sergent / The Sergent Results Group (sergentresults.com) per acceptance criteria — do not list SPC Press in
-   that intro Sources line. Keep the current-book Germ Theory block from sc-639 unchanged.
+4. **Germ Theory and non-Sergent sources** — Decided (updated in Segment 1 review): include
+   `germ-theory-of-management` in the catalog with its permitted SPC Press PDF. Intro **Sources** links The Sergent
+   Results Group and **SPC Press & Dr. Donald J. Wheeler** (both to their sites). Germ Theory shows `By Myron Tribus`
+   and `PDF hosted by SPC Press & Dr. Donald J. Wheeler` (same host URL as Sources). Leave the current-book Germ
+   Theory block from sc-639 as it was (title link + Myron Tribus attribution).
 5. **Nav placement** — Decided: put `Resources` immediately after `Conversations`.
 6. **Related books on each row** — Decided: until sc-631, render related book titles as plain text (no filter
    links).
@@ -107,25 +108,25 @@ visual system.
 Independently shippable visitor surface. **Descriptions stay empty** until Segment 2 (question 1). Review the list
 structure on **dev** before this commit.
 
-- [ ] Questions 1–6 are decided in this doc.
-- [ ] Add `src/content/resources.ts`: types (`Resource`, `ResourceFile`), `attributionUrl`, `resourceBooks` aligned with
+- [x] Questions 1–6 are decided in this doc.
+- [x] Add `src/content/resources.ts`: types (`Resource`, `ResourceFile`), `attributionUrl`, `resourceBooks` aligned with
       chronology ids, topics, the Sergent `groups` catalog (prototype pairings), Germ Theory (Tribus; SPC Press host),
       `permittedFiles` (https URLs only — no Lovable prefix), and `filterResources` for later stories. Set each
       `description` to `''` for now.
-- [ ] Keep file lists empty for Sergent rows until sc-633. Only emit a file link when `permitted` is true and `url` is
+- [x] Keep file lists empty for Sergent rows until sc-633. Only emit a file link when `permitted` is true and `url` is
       non-empty.
-- [ ] Add `src/pages/resources.astro` modeled on `conversations.astro`: own title and description (prototype meta is a
-      fine default), intro + Dennis / Sergent Results Group credit linking to sergentresults.com only (question 4 —
-      no SPC Press in the intro Sources line), full list including Germ Theory (Tribus; SPC Press as host link on that
-      row), related books as plain text per question 6, `Not yet available` when `permittedFiles` is empty, back link
-      to `/`. Do not render empty description paragraphs.
-- [ ] Add `Resources` to `Nav.astro` per question 5.
-- [ ] Extend `scripts/smoke-test/check-pages.ts` so `/resources` is fetched and asserts a page marker plus the back
+- [x] Add `src/pages/resources.astro` modeled on `conversations.astro`: own title and description (prototype meta is a
+      fine default), intro Source line to SPC Press / Germ Theory PDF (question 4), full list including Germ Theory
+      (Tribus), Sergent credit on row attributions, related books as plain text per question 6, `Not yet available`
+      when `permittedFiles` is empty, back link to `/`. Do not render empty description paragraphs. Styles live in
+      `src/styles/resources.css`.
+- [x] Add `Resources` to `Nav.astro` per question 5.
+- [x] Extend `scripts/smoke-test/check-pages.ts` so `/resources` is fetched and asserts a page marker plus the back
       link (same shape as conversations).
-- [ ] Update `docs/external-links.md`: record sergentresults.com (and any other new visitor URLs this segment renders);
+- [x] Update `docs/external-links.md`: record sergentresults.com (and any other new visitor URLs this segment renders);
       note `/resources` in the crawl intro; keep the SPC Press PDF listed once if it appears on both `/` and
       `/resources`.
-- [ ] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm run build`, and
+- [x] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm run build`, and
       `pnpm run check-external-links`.
 - [ ] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`). Spot-check
       `https://dev.profound-book-club.org/resources`: intro credit, full list (no description body yet), unavailable
@@ -165,3 +166,5 @@ Fill prototype description text so it can be reviewed on **dev** before this seg
 - Review gates (question 1): Segment 1 ships the page with empty descriptions and is reviewed on
   `https://dev.profound-book-club.org/resources` before commit. Segment 2 adds prototype description text, reviews on
   the same URL, then commits.
+- **Catalog scope (dev review):** Ship only resources paired with `leaders-handbook` (12 Sergent titles + Germ Theory),
+  not the full prototype list. `resourceBooks` still covers chronology ids for related-book titles.

@@ -2,7 +2,7 @@ import { upcomingBook } from '../../src/content/upcomingBook.js';
 import { fetchPage } from './http.js';
 import type { Results } from './results.js';
 
-const PAGES = ['/', '/conversations'];
+const PAGES = ['/', '/conversations', '/resources'];
 
 const REQUIRED_SECTION_IDS = ['current', 'chronology', 'conversations', 'psa', 'contact'];
 
@@ -10,7 +10,8 @@ const ASTRO_STYLESHEET_PATTERN =
   /rel=["']stylesheet["'][^>]*href=["'][^"']*\/_astro\/[^"']+\.css["']|href=["'][^"']*\/_astro\/[^"']+\.css["'][^>]*rel=["']stylesheet["']/i;
 
 const CONVERSATIONS_PAGE_MARKER = 'class="conversations-page"';
-const CONVERSATIONS_BACK_LINK = 'Back to the home page';
+const RESOURCES_PAGE_MARKER = 'class="resources-page"';
+const BACK_TO_HOME_LINK = 'Back to the home page';
 
 function requiredSectionIds(): string[] {
   return upcomingBook ? ['upcoming', ...REQUIRED_SECTION_IDS] : REQUIRED_SECTION_IDS;
@@ -40,12 +41,26 @@ function checkConversationsPageContent(fullUrl: string, html: string, results: R
     return;
   }
 
-  if (!html.includes(CONVERSATIONS_BACK_LINK)) {
+  if (!html.includes(BACK_TO_HOME_LINK)) {
     results.fail(`${fullUrl} - missing back link to the home page`);
     return;
   }
 
   results.pass(`${fullUrl} - conversations page content present`);
+}
+
+function checkResourcesPageContent(fullUrl: string, html: string, results: Results): void {
+  if (!html.includes(RESOURCES_PAGE_MARKER)) {
+    results.fail(`${fullUrl} - missing resources page marker`);
+    return;
+  }
+
+  if (!html.includes(BACK_TO_HOME_LINK)) {
+    results.fail(`${fullUrl} - missing back link to the home page`);
+    return;
+  }
+
+  results.pass(`${fullUrl} - resources page content present`);
 }
 
 export async function checkPages(origin: URL, results: Results): Promise<void> {
@@ -70,6 +85,10 @@ export async function checkPages(origin: URL, results: Results): Promise<void> {
 
     if (path === '/conversations') {
       checkConversationsPageContent(fullUrl, body, results);
+    }
+
+    if (path === '/resources') {
+      checkResourcesPageContent(fullUrl, body, results);
     }
   }
 }
