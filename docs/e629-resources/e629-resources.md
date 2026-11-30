@@ -92,8 +92,40 @@ Content update on the current rotation. See [sc-639](sc-639-signals-and-levers.m
 *The Leader's Handbook* by one week that reads Myron Tribus's paper. The PDF stays on SPC Press. This story does not
 wait on stories 4–5, and it does not add the catalog, the filters, the chronology pills, or hosted files.
 
+### Per-book resource kits
+
+Ship one book's full kit (permission, PDF conversion, catalog rows/descriptions as needed, hosted links, prod
+spot-check) before moving to the next. **The Leader's Handbook kit goes first** and must be fully live before any
+other kit starts. Platform stories (search, chronology pills, PDF hosting infra, current-book block) stay separate;
+kits are the content readiness work.
+
+| Book | Story | Titles |
+| --- | --- | --- |
+| The Leader's Handbook | [sc-678](https://app.shortcut.com/4legssoftware/story/678) | 13 (catalog already on `/resources` from sc-630) |
+| Deming's Journey to Profound Knowledge | [sc-695](https://app.shortcut.com/4legssoftware/story/695) | 4 |
+| The World of W. Edwards Deming | [sc-704](https://app.shortcut.com/4legssoftware/story/704) | 3 |
+| Wiring the Winning Organization | [sc-712](https://app.shortcut.com/4legssoftware/story/712) | 4 |
+| Win-Win | [sc-721](https://app.shortcut.com/4legssoftware/story/721) | 3 |
+| Learning to Lead, Leading to Learn | [sc-729](https://app.shortcut.com/4legssoftware/story/729) | 4 |
+| Deming & Goldratt | [sc-738](https://app.shortcut.com/4legssoftware/story/738) | 2 |
+| Idealized Design | [sc-745](https://app.shortcut.com/4legssoftware/story/745) | 8 |
+| The New Economics | [sc-758](https://app.shortcut.com/4legssoftware/story/758) | 6 |
+| Rebels of Reason | [sc-769](https://app.shortcut.com/4legssoftware/story/769) | 3 |
+| Sys-Tao | [sc-777](https://app.shortcut.com/4legssoftware/story/777) | 4 |
+| Deming's Road to Continual Improvement | [sc-786](https://app.shortcut.com/4legssoftware/story/786) | 4 |
+| Thinking in Systems | [sc-795](https://app.shortcut.com/4legssoftware/story/795) | 4 |
+| Twenty Things You Need to Know | [sc-804](https://app.shortcut.com/4legssoftware/story/804) | 5 |
+| Out of the Crisis | [sc-814](https://app.shortcut.com/4legssoftware/story/814) | 4 |
+| The Phoenix Project | [sc-823](https://app.shortcut.com/4legssoftware/story/823) | 6 |
+| Sidewinder | [sc-834](https://app.shortcut.com/4legssoftware/story/834) | 4 |
+| Leadership Is Language | [sc-843](https://app.shortcut.com/4legssoftware/story/843) | 5 |
+
+Some titles are paired with more than one book; they appear on each relevant kit for readiness tracking and are
+published once.
+
 Stories 1 → 2 → 3 need no PDFs and can ship before any files are ready. Stories 4 → 5 depend on the files and on
-permission to share them. Story 6 can ship on its own.
+permission to share them. Story 6 can ship on its own. Per-book kits depend on Story 4's hosting path; other kits wait
+on sc-678.
 
 ## Dependencies / Open questions
 

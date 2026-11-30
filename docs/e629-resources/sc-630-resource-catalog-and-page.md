@@ -16,17 +16,17 @@ page that lists every resource. Add a `Resources` item to the nav.
 
 ## Acceptance Criteria
 
-- [ ] `src/content/resources.ts` holds a typed, static catalog (id, title, attribution, description, related book ids,
+- [x] `src/content/resources.ts` holds a typed, static catalog (id, title, attribution, description, related book ids,
       topics, files), using the existing chronology book ids
-- [ ] Each file has a `permitted` flag. Only permitted files with a URL ever get a link
-- [ ] `/resources` shows an intro with Sources links for The Sergent Results Group and SPC Press, credits each row
+- [x] Each file has a `permitted` flag. Only permitted files with a URL ever get a link
+- [x] `/resources` shows an intro with Sources links for The Sergent Results Group and SPC Press, credits each row
       (including Germ Theory as Myron Tribus · SPC Press), and lists every resource (title, topic, related books,
-      description)
-- [ ] Resources with no permitted PDF read `Not yet available`
-- [ ] The nav has a `Resources` item that goes to `/resources`
-- [ ] The page has its own title and description, and a link back to the home page, matching `/conversations`
-- [ ] Smoke tests cover `/resources`
-- [ ] sergentresults.com is added to the external link list and check
+      description) — scoped to The Leader's Handbook kit for this ship
+- [x] Resources with no permitted PDF read `Not yet available`
+- [x] The nav has a `Resources` item that goes to `/resources`
+- [x] The page has its own title and description, and a link back to the home page, matching `/conversations`
+- [x] Smoke tests cover `/resources`
+- [x] sergentresults.com is added to the external link list and check
 
 ## Scope
 
@@ -144,12 +144,12 @@ Fill per-resource description text so it can be reviewed on **dev** before this 
 - [x] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, and `pnpm run build`.
 - [x] Deploy content to dev. **Review every resource description** on
       `https://dev.profound-book-club.org/resources`; edit locally if needed, redeploy, and confirm before commit.
-- [ ] Commit and push to `main`: `[sc-630] Add resource catalog descriptions`. No `[skip ci]`.
-- [ ] That pipeline is green through Production. Spot-check `https://profound-book-club.org/resources`.
+- [x] Commit and push to `main`: `[sc-630] Add resource catalog descriptions`. No `[skip ci]`.
+- [x] That pipeline is green through Production. Spot-check `https://profound-book-club.org/resources`.
 
 ### Final
 
-- [ ] Segment 2's pipeline run is green. Dev was checked before each segment's push.
+- [x] Segment 2's pipeline run is green. Dev was checked before each segment's push.
 - [x] No new application unit-test suite. Build, smoke (`/resources`), and external-link check cover this story. CDK
       snapshots are untouched.
 - [x] Long files: if `resources.astro` or a new resources stylesheet exceeds ~200 lines and is hard to follow, split in
