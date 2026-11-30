@@ -16,7 +16,15 @@ import { psas, psaIntro, formatPsaLabel } from '../content/psas';
         <div class="psa-card-label">{formatPsaLabel(psa)}</div>
         <h3 class="psa-card-title">{psa.title}</h3>
         <p class="psa-card-desc">{psa.blurb}</p>
-        <a class="psa-card-link" href={psa.url} target="_blank" rel="noreferrer">
+        <a
+          class="psa-card-link"
+          href={psa.url}
+          target="_blank"
+          rel="noreferrer"
+          data-umami-event="of-interest-visit"
+          data-umami-event-title={psa.title}
+          data-umami-event-link={psa.url}
+        >
           Visit
         </a>
       </article>

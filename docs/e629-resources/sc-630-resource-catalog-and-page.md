@@ -128,10 +128,11 @@ structure on **dev** before this commit.
       `/resources`.
 - [x] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm run build`, and
       `pnpm run check-external-links`.
-- [ ] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`). Spot-check
-      `https://dev.profound-book-club.org/resources`: intro credit, full list (no description body yet), unavailable
-      copy, nav item, back link, and any permitted PDF. Confirm before commit.
-- [ ] Commit and push to `main`: `[sc-630] Add the resource catalog and Resources page`. No `[skip ci]`.
+- [x] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`). Spot-check
+      `https://dev.profound-book-club.org/resources`: intro credit, full list (Sergent descriptions still empty;
+      Germ Theory has its description), unavailable copy, nav item, back link, and any permitted PDF. Confirm before
+      commit.
+- [x] Commit and push to `main`: `[sc-630] Add the resource catalog and Resources page`. No `[skip ci]`.
 - [ ] That pipeline is green through Production before Segment 2.
 
 ### Segment 2 — Resource descriptions (`profound-book-club`)
