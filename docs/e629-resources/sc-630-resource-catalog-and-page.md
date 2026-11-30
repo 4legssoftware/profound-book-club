@@ -133,16 +133,16 @@ structure on **dev** before this commit.
       Germ Theory has its description), unavailable copy, nav item, back link, and any permitted PDF. Confirm before
       commit.
 - [x] Commit and push to `main`: `[sc-630] Add the resource catalog and Resources page`. No `[skip ci]`.
-- [ ] That pipeline is green through Production before Segment 2.
+- [x] That pipeline is green through Production before Segment 2.
 
 ### Segment 2 — Resource descriptions (`profound-book-club`)
 
-Fill prototype description text so it can be reviewed on **dev** before this segment's commit (question 1).
+Fill per-resource description text so it can be reviewed on **dev** before this segment's commit (question 1).
 
-- [ ] Fill `description` fields in `src/content/resources.ts` from the prototype (question 1). Render description
-      paragraphs on `/resources` when non-empty.
-- [ ] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, and `pnpm run build`.
-- [ ] Deploy content to dev. **Review every resource description** on
+- [x] Fill `description` fields in `src/content/resources.ts` (one per title). Render description paragraphs on
+      `/resources` when non-empty. Remove the editorial intro note.
+- [x] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, and `pnpm run build`.
+- [x] Deploy content to dev. **Review every resource description** on
       `https://dev.profound-book-club.org/resources`; edit locally if needed, redeploy, and confirm before commit.
 - [ ] Commit and push to `main`: `[sc-630] Add resource catalog descriptions`. No `[skip ci]`.
 - [ ] That pipeline is green through Production. Spot-check `https://profound-book-club.org/resources`.
@@ -150,11 +150,11 @@ Fill prototype description text so it can be reviewed on **dev** before this seg
 ### Final
 
 - [ ] Segment 2's pipeline run is green. Dev was checked before each segment's push.
-- [ ] No new application unit-test suite. Build, smoke (`/resources`), and external-link check cover this story. CDK
+- [x] No new application unit-test suite. Build, smoke (`/resources`), and external-link check cover this story. CDK
       snapshots are untouched.
-- [ ] Long files: if `resources.astro` or a new resources stylesheet exceeds ~200 lines and is hard to follow, split in
+- [x] Long files: if `resources.astro` or a new resources stylesheet exceeds ~200 lines and is hard to follow, split in
       its own segment, push, and wait for that pipeline. Leave compact page-local styles alone.
-- [ ] Story-kickoff alignment: questions answered; Segment 1 ships without descriptions; Segment 2 adds them after
+- [x] Story-kickoff alignment: questions answered; Segment 1 ships without descriptions; Segment 2 adds them after
       review.
 
 ## Notes

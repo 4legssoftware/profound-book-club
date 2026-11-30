@@ -49,54 +49,109 @@ export const resourceBooks = [
   { id: 'leaders-handbook', title: "The Leader's Handbook" },
 ];
 
-// Catalog scoped to The Leader's Handbook for this ship. Descriptions stay empty until sc-630 Segment 2.
-// Files stay empty until sc-633 supplies them.
-const groups: { titles: string[]; books: string[]; topic: string }[] = [
+const sergentEntries: {
+  title: string;
+  books: string[];
+  topic: string;
+  description: string;
+}[] = [
   {
-    titles: ['Abandon Performance Appraisals'],
+    title: 'Abandon Performance Appraisals',
     books: ['leaders-handbook', 'new-economics'],
     topic: 'Leadership & culture',
+    description:
+      "Why rating and ranking people can't be repaired, only abandoned, and what a manager can do instead as coach and mentor.",
   },
   {
-    titles: ['Command & Control Demotivates People'],
-    books: ['leaders-handbook', 'out-of-the-crisis'],
-    topic: 'Leadership & culture',
-  },
-  {
-    titles: ['Creating A Quality Culture', 'Building Relationships Through Trust and Value'],
-    books: ['leaders-handbook', 'win-win'],
-    topic: 'Leadership & culture',
-  },
-  {
-    titles: [
-      'Control or Commitment?',
-      'Influence Model, Part 1',
-      'Influence Model, Part 2',
-      'Influence Model, Part 3',
-      'How To Recognize Hostile Work Environments',
-      'Basic Principles of Effectiveness',
-      'Conflict Modes and Problem Solving Styles',
-      'Managing Action Plans',
-    ],
+    title: 'Basic Principles of Effectiveness',
     books: ['leaders-handbook'],
     topic: 'Leadership & culture',
+    description:
+      'Nine ground rules that get a team ready to cooperate, from focusing on the issue instead of the person to treating consensus as "I can live with it."',
+  },
+  {
+    title: 'Building Relationships Through Trust and Value',
+    books: ['leaders-handbook', 'win-win'],
+    topic: 'Leadership & culture',
+    description:
+      'How trust takes the place of fear at work, and why keeping your eye on the relationship, not just the transaction, is what creates lasting value.',
+  },
+  {
+    title: 'Command & Control Demotivates People',
+    books: ['leaders-handbook', 'out-of-the-crisis'],
+    topic: 'Leadership & culture',
+    description:
+      'Why Taylor-era command and control backfires in work that takes thinking and cooperation, and how leaders shift from doing things to people toward learning with them.',
+  },
+  {
+    title: 'Conflict Modes and Problem Solving Styles',
+    books: ['leaders-handbook'],
+    topic: 'Leadership & culture',
+    description:
+      'How the Thomas-Kilmann conflict modes and four problem-solving styles help a team understand how its members react under friction, and move from "me" to "we."',
+  },
+  {
+    title: 'Control or Commitment?',
+    books: ['leaders-handbook'],
+    topic: 'Leadership & culture',
+    description:
+      'Why the words leaders choose either reinforce control or invite commitment, and how moving from "doing to" people toward "learning together" builds trust.',
+  },
+  {
+    title: 'Creating A Quality Culture',
+    books: ['leaders-handbook', 'win-win'],
+    topic: 'Leadership & culture',
+    description:
+      "An executive's case for moving from business as usual to a quality culture, backed by results from a public-sector improvement effort where design teams cut cycle times from weeks to minutes.",
+  },
+  {
+    title: 'How To Recognize Hostile Work Environments',
+    books: ['leaders-handbook'],
+    topic: 'Leadership & culture',
+    description:
+      'How to recognize the signs of a toxic workplace, decide whether a behavior is illegal, against policy, or just inappropriate, and how pausing before you react helps break the cycle of fear.',
+  },
+  {
+    title: 'Influence Model, Part 1',
+    books: ['leaders-handbook'],
+    topic: 'Leadership & culture',
+    description: 'Part 1: What to focus on and measure, and how to find the vital behaviors.',
+  },
+  {
+    title: 'Influence Model, Part 2',
+    books: ['leaders-handbook'],
+    topic: 'Leadership & culture',
+    description:
+      'Part 2: The six sources of influence, from personal motivation to changing the environment.',
+  },
+  {
+    title: 'Influence Model, Part 3',
+    books: ['leaders-handbook'],
+    topic: 'Leadership & culture',
+    description:
+      'Part 3: The skills that make change stick: coaching, PDSA, spreading improvement, and feedback from stakeholders.',
+  },
+  {
+    title: 'Managing Action Plans',
+    books: ['leaders-handbook'],
+    topic: 'Leadership & culture',
+    description:
+      'How to turn a strategy into action plans the whole organization owns, by passing goals back and forth between leadership and the front line and using the Model for Improvement to test them.',
   },
 ];
 
-const sergentResources: Resource[] = groups.flatMap((group) =>
-  group.titles.map((title) => ({
-    id: title
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, ''),
-    title,
-    attribution: 'Dennis Sergent · The Sergent Results Group',
-    description: '',
-    bookIds: group.books,
-    topics: [group.topic],
-    files: [],
-  })),
-);
+const sergentResources: Resource[] = sergentEntries.map((entry) => ({
+  id: entry.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, ''),
+  title: entry.title,
+  attribution: 'Dennis Sergent · The Sergent Results Group',
+  description: entry.description,
+  bookIds: entry.books,
+  topics: [entry.topic],
+  files: [],
+}));
 
 const otherResources: Resource[] = [
   {
