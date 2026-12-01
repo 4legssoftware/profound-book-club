@@ -47,8 +47,8 @@ for the bucket versus the page would leave the smoke check with nothing to fetch
 before the hosting path exists. Segments below keep the CDK change, the sync exclusion, and the first real file on
 separate commits.
 
-Do not absorb sc-678. This story publishes **one** permitted PDF so the link and the smoke check are real. sc-678
-reuses the same path for the other Leader's Handbook titles.
+This story publishes all 12 Sergent titles for *The Leader's Handbook*. sc-678 still tracks that kit until those
+links are live on prod. Other books' kits stay on their own stories. Germ Theory stays on SPC Press.
 
 ## Related implementation
 
@@ -94,7 +94,7 @@ Repo: `profound-book-club` only.
   ready-when list is: permission recorded, metadata stripped, this hosting path in place, each permitted file linked
   and checked on prod. Files arrive as PDF.
 
-**Recommended shape (question 1)**
+**Decided shape (question 1)**
 
 Same website bucket, prefix `resource-files/`, one extra cache behavior on the existing origin (reuse one OAC origin
 object; do not call `withOriginAccessControl` a second time). No new bucket and no DNS change. Files stay out of git.
@@ -134,28 +134,27 @@ Metadata stripping stays outside CI. The file is already a PDF. Strip author and
 
 ## Questions
 
-1. **Where the PDFs live.** Recommend the same website bucket and a `resource-files/` prefix excluded from
-   `aws s3 sync --delete`, files not committed. The epic also allows (a) a separate bucket and a second origin, or
-   (b) committing the PDFs under `public/` so they ship inside `dist/`. (a) adds a bucket and another OAC for the
-   same distribution. (b) versions the files with the site, but nothing on disk yet tells us the total size, and the
-   first kit is already 12 binaries with more books behind it. The checklist below assumes the prefix. If this lands
-   on (a) or (b), rewrite segments 1 and 2 before coding.
-2. **Permission.** Has Dennis Sergent / The Sergent Results Group confirmed these documents can be shared publicly,
-   per file or as a blanket? Record the answer here before any Sergent PDF is uploaded. Segment 1 does not wait on
-   this. Segments 2's script can land without a file. Segment 3 does not start until the answer is yes for the file
-   it publishes.
-3. **Which file this story publishes.** Recommend exactly one permitted Leader's Handbook PDF, chosen when question 2
-   is answered, recorded here by catalog id. The other titles stay `Not yet available` until sc-678. Do not publish a
-   placeholder PDF. If no file is cleared, stop after segment 2.
-4. **URL path.** Recommend `/resource-files/{catalog-id}.pdf`. Confirm, or name a different prefix before segment 1.
+1. **Where the PDFs live.** Decided: the same website bucket and a `resource-files/` prefix excluded from
+   `aws s3 sync --delete`. Files stay out of git. No separate bucket and no `public/` copies.
+2. **Permission.** Decided: Dennis Sergent / The Sergent Results Group have given a blanket yes to share these
+   documents publicly.
+3. **Which files this story publishes.** Decided: all 12 Sergent titles paired with `leaders-handbook`. Copy each PDF
+   to `resource-pdfs/{catalog-id}.pdf` and set `files` on that row. Smoke checks one of them,
+   `abandon-performance-appraisals`. The ids are `abandon-performance-appraisals`,
+   `basic-principles-of-effectiveness`, `building-relationships-through-trust-and-value`,
+   `command-control-demotivates-people`, `conflict-modes-and-problem-solving-styles`, `control-or-commitment`,
+   `creating-a-quality-culture`, `how-to-recognize-hostile-work-environments`, `influence-model-part-1`,
+   `influence-model-part-2`, `influence-model-part-3`, and `managing-action-plans`.
+4. **URL path.** Decided: `/resource-files/{catalog-id}.pdf`.
 5. **Who uploads to stage and prod.** Decided: one local script, `scripts/resource-pdfs.sh`, for every environment.
    The caller sets `AWS_PROFILE` (`profound-book-club-dev`, `profound-book-club-stage`, or `profound-book-club-prod`).
    The pipeline does not upload the PDFs.
+6. **Germ Theory.** Decided: leave *The Germ Theory of Management* on the SPC Press URL. Do not upload a copy. Do not
+   change the current-book link. `/resources` keeps the existing `Open PDF` to SPC Press.
 
 ## Implementation Checklist
 
-Questions 1, 4, and 5 have to be decided before segment 1. Question 2 has to be decided before segment 3. Question 3
-names the smoke URL.
+Questions 1–6 are decided.
 
 ### Segment 1 — PDF behavior and headers (`profound-book-club`)
 
@@ -203,48 +202,48 @@ No PDF bytes. Safe to ship before permission is confirmed.
 - [ ] That pipeline is green through Production before Segment 3. A content deploy after this must not be able to
       delete `resource-files/`.
 
-### Segment 3 — First permitted PDF, Resources link, and smoke (`profound-book-club`)
+### Segment 3 — Leader's Handbook PDFs, Resources links, and smoke (`profound-book-club`)
 
-Blocked on questions 2 and 3. One real file, then the page and the smoke check in the same commit, after the object
-is already on dev, stage, and prod.
+All 12 Sergent files, then the page and the smoke check in the same commit, after the objects are already on dev,
+stage, and prod. Germ Theory stays on SPC Press.
 
-- [ ] Record permission and the catalog id in this doc.
-- [ ] Strip author and comment metadata from the PDF. Copy it to `resource-pdfs/{catalog-id}.pdf`. Do not commit it.
-- [ ] Publish to dev with `AWS_PROFILE=profound-book-club-dev ./scripts/resource-pdfs.sh publish`. `curl -I` the
-      dev URL and confirm 200, `application/pdf`, `Content-Disposition: inline`, and `nosniff`. Open it in a browser
-      tab and confirm the built-in viewer.
-- [ ] Publish the same file to stage and to prod with the same script and `AWS_PROFILE=profound-book-club-stage` or
-      `profound-book-club-prod`. Confirm the three headers on each host before the commit below. The next content
-      deploy must use the segment 2 exclude.
-- [ ] Allow `/resource-files/{id}.pdf` through `permittedFiles`, still PDF-only, and still allow the Germ Theory
-      `https://` URL. Set `files` on that one catalog row to
-      `{ format: 'PDF', url: '/resource-files/{id}.pdf', permitted: true }`. Leave every other Sergent row empty.
-- [ ] Extend smoke so `GET /resource-files/{id}.pdf` returns 200 and `Content-Type` contains `application/pdf`. Also
-      assert `Content-Disposition: inline` and `X-Content-Type-Options: nosniff`.
+- [ ] Strip author and comment metadata from each of the 12 PDFs. Copy them to `resource-pdfs/{catalog-id}.pdf` using
+      the ids in question 3. Do not commit them. Do not add a Germ Theory file.
+- [ ] Publish to dev with `AWS_PROFILE=profound-book-club-dev ./scripts/resource-pdfs.sh publish`. `curl -I` one dev
+      URL (`/resource-files/abandon-performance-appraisals.pdf`) and confirm 200, `application/pdf`,
+      `Content-Disposition: inline`, and `nosniff`. Open it in a browser tab and confirm the built-in viewer. `list`
+      shows all 12 keys.
+- [ ] Publish the same files to stage and to prod with the same script and `AWS_PROFILE=profound-book-club-stage` or
+      `profound-book-club-prod`. Confirm the three headers on one file per host before the commit below. The next
+      content deploy must use the segment 2 exclude.
+- [ ] Allow `/resource-files/{id}.pdf` through `permittedFiles`, still PDF-only, and still allow an `https://` URL.
+      Set `files` on each of the 12 rows to
+      `{ format: 'PDF', url: '/resource-files/{id}.pdf', permitted: true }`. Leave Germ Theory on the SPC Press URL.
+- [ ] Extend smoke so `GET /resource-files/abandon-performance-appraisals.pdf` returns 200 and `Content-Type` contains
+      `application/pdf`. Also assert `Content-Disposition: inline` and `X-Content-Type-Options: nosniff`.
 - [ ] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm run build`, and
-      `pnpm run check-external-links`. Do not add the PDF href to `docs/external-links.md` (own-host URLs are
+      `pnpm run check-external-links`. Do not add the new PDF hrefs to `docs/external-links.md` (own-host URLs are
       excluded). The Germ Theory SPC Press row stays as it is.
 - [ ] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`). On
-      `https://dev.profound-book-club.org/resources`, the chosen title shows `Open PDF` and opens the dev file in a
-      new tab. Other Sergent rows still say `Not yet available`. Germ Theory still opens the SPC Press PDF. Confirm
-      the dev content deploy did not remove `resource-files/`.
-- [ ] Commit and push to `main`: `[sc-633] Link the first hosted resource PDF`. No `[skip ci]`.
-- [ ] That pipeline is green through Production. Spot-check the same `Open PDF` link on
-      `https://profound-book-club.org/resources`, and the PDF URL on stage.
+      `https://dev.profound-book-club.org/resources`, each of the 12 titles shows `Open PDF` and opens its dev file
+      in a new tab. Confirm the dev content deploy did not remove `resource-files/`.
+- [ ] Commit and push to `main`: `[sc-633] Link the Leader's Handbook resource PDFs`. No `[skip ci]`.
+- [ ] That pipeline is green through Production. Spot-check `Open PDF` on
+      `https://profound-book-club.org/resources` for a few of the 12, and one PDF URL on stage.
 
 ### Final
 
 - [ ] Segment 3's pipeline run is green. Dev was checked before the segment 3 push. Stage and prod already had the
-      object before that push.
+      12 objects before that push.
 - [ ] CDK coverage is the assertion updates from segment 1 (behavior, OAC origin, PDF response headers). No new
       application unit-test runner. Smoke covers the one PDF URL.
 - [ ] `docs/external-links.md` still matches the built off-site links. The new href is own-host and stays out of that
       list.
 - [ ] Long files: if `cloudfront-distribution.ts` or the headers module is past ~200 lines and hard to follow, split
       it in its own segment, push, and wait for that pipeline.
-- [ ] Story-kickoff alignment: questions 1–5 are answered in this doc. Question 5 is decided. sc-678 uses
-      `scripts/resource-pdfs.sh` with `AWS_PROFILE` set for the target account to publish, list, or delete one file,
-      and clears the catalog `files` entry when a title comes down. sc-634 is untouched.
+- [ ] Story-kickoff alignment: questions 1–6 are answered in this doc. Later kits use `scripts/resource-pdfs.sh`
+      with `AWS_PROFILE` set for the target account. sc-634 is untouched. Germ Theory stays on SPC Press, including
+      the current-book link.
 
 ## Notes
 
