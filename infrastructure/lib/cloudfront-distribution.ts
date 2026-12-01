@@ -17,7 +17,7 @@ import * as origins from 'aws-cdk-lib/aws-cloudfront-origins';
 import { ICertificate } from 'aws-cdk-lib/aws-certificatemanager';
 import { Construct } from 'constructs';
 import { Environment } from './env-config';
-import { securityHeadersPolicy } from './security-headers-policy';
+import { pdfResponseHeadersPolicy, securityHeadersPolicy } from './security-headers-policy';
 
 interface CloudFrontDistributionProps {
   environment: Environment;
@@ -45,11 +45,14 @@ export class CloudFrontDistribution extends Construct {
       : undefined;
 
     // One policy per behavior. Stage and dev also send noindex because they serve the same build as prod.
+    // Both behaviors share one origin so the distribution keeps a single OAC.
+    const origin = origins.S3BucketOrigin.withOriginAccessControl(websiteBucket);
     const responseHeadersPolicy = securityHeadersPolicy(this, environment);
+    const pdfHeadersPolicy = pdfResponseHeadersPolicy(this, environment);
 
     this.distribution = new Distribution(this, 'Distribution', {
       defaultBehavior: {
-        origin: origins.S3BucketOrigin.withOriginAccessControl(websiteBucket),
+        origin,
         viewerProtocolPolicy: ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
         allowedMethods: AllowedMethods.ALLOW_GET_HEAD,
         cachedMethods: CachedMethods.CACHE_GET_HEAD,
@@ -57,6 +60,18 @@ export class CloudFrontDistribution extends Construct {
         cachePolicy: CachePolicy.CACHING_OPTIMIZED,
         functionAssociations,
         responseHeadersPolicy,
+      },
+      additionalBehaviors: {
+        '/resource-files/*': {
+          origin,
+          viewerProtocolPolicy: ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+          allowedMethods: AllowedMethods.ALLOW_GET_HEAD,
+          cachedMethods: CachedMethods.CACHE_GET_HEAD,
+          compress: true,
+          cachePolicy: CachePolicy.CACHING_OPTIMIZED,
+          functionAssociations,
+          responseHeadersPolicy: pdfHeadersPolicy,
+        },
       },
       defaultRootObject: 'index.html',
       domainNames: domainNames && domainNames.length > 0 ? domainNames : undefined,

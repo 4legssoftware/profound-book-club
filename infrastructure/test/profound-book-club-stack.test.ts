@@ -16,8 +16,51 @@ const CONTENT_SECURITY_POLICY = [
   "form-action 'self'",
 ].join('; ');
 
-function expectSecurityHeaders(template: Template, environment: Environment): void {
-  template.resourceCountIs('AWS::CloudFront::ResponseHeadersPolicy', 1);
+type HeaderItem = { Header: string; Value: string; Override: boolean };
+
+type PolicyResource = {
+  Properties: {
+    ResponseHeadersPolicyConfig: {
+      SecurityHeadersConfig: { ContentTypeOptions?: { Override: boolean } };
+      CustomHeadersConfig?: { Items: HeaderItem[] };
+    };
+  };
+};
+
+type CacheBehavior = {
+  PathPattern?: string;
+  TargetOriginId?: string;
+  ViewerProtocolPolicy?: string;
+  ResponseHeadersPolicyId?: unknown;
+  FunctionAssociations?: { EventType: string }[];
+};
+
+type DistributionResource = {
+  Properties: {
+    DistributionConfig: {
+      DefaultCacheBehavior: CacheBehavior;
+      CacheBehaviors?: CacheBehavior[];
+      Origins: { OriginAccessControlId?: unknown }[];
+    };
+  };
+};
+
+const NOINDEX: HeaderItem = { Header: 'X-Robots-Tag', Value: 'noindex', Override: true };
+const INLINE_PDF: HeaderItem = { Header: 'Content-Disposition', Value: 'inline', Override: true };
+
+function customHeaderItems(policy: PolicyResource): HeaderItem[] {
+  return policy.Properties.ResponseHeadersPolicyConfig.CustomHeadersConfig?.Items ?? [];
+}
+
+function distributionConfig(template: Template): DistributionResource['Properties']['DistributionConfig'] {
+  const distributions = Object.values(
+    template.findResources('AWS::CloudFront::Distribution'),
+  ) as DistributionResource[];
+  return distributions[0].Properties.DistributionConfig;
+}
+
+function expectSecurityHeaders(template: Template, environment: Environment, wwwFunction: boolean): void {
+  template.resourceCountIs('AWS::CloudFront::ResponseHeadersPolicy', 2);
   template.hasResourceProperties('AWS::CloudFront::ResponseHeadersPolicy', {
     ResponseHeadersPolicyConfig: Match.objectLike({
       SecurityHeadersConfig: {
@@ -40,27 +83,52 @@ function expectSecurityHeaders(template: Template, environment: Environment): vo
     }),
   });
 
-  const policies = template.findResources('AWS::CloudFront::ResponseHeadersPolicy');
-  const policy = Object.values(policies)[0] as {
-    Properties: { ResponseHeadersPolicyConfig: { CustomHeadersConfig?: { Items: unknown[] } } };
-  };
-  const customHeaders = policy.Properties.ResponseHeadersPolicyConfig.CustomHeadersConfig;
-
-  if (environment === 'prod') {
-    expect(customHeaders).toBeUndefined();
-  } else {
-    expect(customHeaders).toEqual({
-      Items: [{ Header: 'X-Robots-Tag', Value: 'noindex', Override: true }],
+  const policies = Object.values(
+    template.findResources('AWS::CloudFront::ResponseHeadersPolicy'),
+  ) as PolicyResource[];
+  for (const policy of policies) {
+    expect(policy.Properties.ResponseHeadersPolicyConfig.SecurityHeadersConfig.ContentTypeOptions).toEqual({
+      Override: true,
     });
   }
 
-  template.hasResourceProperties('AWS::CloudFront::Distribution', {
-    DistributionConfig: Match.objectLike({
-      DefaultCacheBehavior: Match.objectLike({
-        ResponseHeadersPolicyId: Match.anyValue(),
-      }),
+  const pdfPolicies = policies.filter((policy) =>
+    customHeaderItems(policy).some((item) => item.Header === 'Content-Disposition'),
+  );
+  const pagePolicies = policies.filter((policy) => !pdfPolicies.includes(policy));
+  expect(pdfPolicies).toHaveLength(1);
+  expect(pagePolicies).toHaveLength(1);
+
+  const pageHeaders = customHeaderItems(pagePolicies[0]);
+  const pdfHeaders = customHeaderItems(pdfPolicies[0]);
+  expect(pageHeaders.some((item) => item.Header === 'Content-Disposition')).toBe(false);
+  if (environment === 'prod') {
+    expect(pageHeaders).toEqual([]);
+    expect(pdfHeaders).toEqual([INLINE_PDF]);
+  } else {
+    expect(pageHeaders).toEqual([NOINDEX]);
+    expect(pdfHeaders).toEqual(expect.arrayContaining([INLINE_PDF, NOINDEX]));
+    expect(pdfHeaders).toHaveLength(2);
+  }
+
+  const config = distributionConfig(template);
+  expect(config.Origins).toHaveLength(1);
+  expect(config.Origins[0].OriginAccessControlId).toEqual(expect.anything());
+  const pdfBehavior = config.CacheBehaviors?.find((behavior) => behavior.PathPattern === '/resource-files/*');
+  expect(pdfBehavior).toEqual(
+    expect.objectContaining({
+      TargetOriginId: config.DefaultCacheBehavior.TargetOriginId,
+      ViewerProtocolPolicy: 'redirect-to-https',
     }),
-  });
+  );
+  expect(pdfBehavior?.ResponseHeadersPolicyId).toBeDefined();
+  if (wwwFunction) {
+    expect(pdfBehavior?.FunctionAssociations).toEqual(
+      expect.arrayContaining([expect.objectContaining({ EventType: 'viewer-request' })]),
+    );
+  } else {
+    expect(pdfBehavior?.FunctionAssociations).toBeUndefined();
+  }
 }
 
 describe('ProfoundBookClubStack', () => {
@@ -140,7 +208,7 @@ describe('ProfoundBookClubStack', () => {
         }),
       }),
     });
-    expectSecurityHeaders(template, 'prod');
+    expectSecurityHeaders(template, 'prod', true);
   });
 
   test.each(['dev', 'stage'] as const)('%s distribution sends security headers and noindex', (environment) => {
@@ -154,7 +222,7 @@ describe('ProfoundBookClubStack', () => {
 
     const template = Template.fromStack(stack);
 
-    expectSecurityHeaders(template, environment);
+    expectSecurityHeaders(template, environment, false);
   });
 });
 
