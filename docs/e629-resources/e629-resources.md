@@ -73,10 +73,11 @@ the existing `See conversation` pill and must still lay out cleanly on mobile wh
 
 ### 4. Host the resource PDFs and link them from the Resources page [sc-633]
 
-Give PDFs a home that the deploy's `--delete` sync can't touch. Serve them through the existing distribution under
-their own path, using OAC, with `application/pdf`, `Content-Disposition: inline`, and `X-Content-Type-Options: nosniff`.
+See [sc-633](sc-633-host-resource-pdfs.md). Give PDFs a home that the deploy's `--delete` sync can't touch. Serve
+them through the existing distribution under their own path, using OAC, with `application/pdf`,
+`Content-Disposition: inline`, and `X-Content-Type-Options: nosniff`.
 Make the upload repeatable for dev, stage, and prod. Show an `Open PDF` link on each resource that has a permitted file.
-Before publishing, convert any PowerPoint sources and strip document metadata. Add CDK snapshot tests and assertions for
+Before publishing, strip document metadata. Sources arrive as PDF. Add CDK assertions for
 the new behavior, and smoke-check one PDF URL.
 
 ### 5. List the current book's resources with direct PDF links [sc-634]
