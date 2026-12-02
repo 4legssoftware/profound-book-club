@@ -82,12 +82,30 @@ item such as “Ready for push to `main` and the stage → production pipeline.�
 Each segment’s checklist ends with these items, in order:
 
 1. Lint and build (or that segment’s synth/plan check) pass.
-2. Commit and push to `main`, with the suggested message on the checklist (`` `[sc-###] …` ``).
-3. That push’s pipeline is green before the next segment starts.
+2. **Verify**: the segment's own behavioral check passes (see **Every segment proves itself**).
+3. Commit and push to `main`, with the suggested message on the checklist (`` `[sc-###] …` ``).
+4. That push’s pipeline is green before the next segment starts.
 
 Use `[skip ci]` only when the segment commit is docs-only. A segment that changes the site or infrastructure does not.
 When a segment changes what a reviewer looks at on **dev**, deploy dev from localhost **before** that segment’s push. The
 push still belongs to the segment.
+
+### Every segment proves itself
+
+A segment must be **verifiable** as well as mergeable. Before its commit item, each segment has a **Verify** item that
+names a command or observation, where it runs (usually dev), and the expected result. Write down the expected output
+itself, not just "confirm it works".
+
+- The check must exercise the behavior the segment changed. Lint, format, and CDK tests count only for code they
+  actually cover. A shell script, a workflow flag, or an S3 or CloudFront behavior needs a live run.
+- Do not defer a segment's proof to a later segment. If the change has no observable effect yet (a behavior with no
+  objects behind it, a sync exclude with nothing to protect), use a throwaway **probe**: upload a test object, run
+  the real command against it, check the result, then remove it. List the probe steps and cleanup on the checklist.
+- Reading config back (`get-distribution`, `get-response-headers-policy`) supports a check but does not replace a
+  request that shows the behavior, such as `curl -I` on a probe URL.
+- Prefer checks that the pipeline can repeat (CDK assertions, smoke tests). When the check is manual, record its result
+  in the story doc when you tick it.
+- If no honest check is possible yet, merge the segment with the one that makes it observable, or reorder the segments.
 
 ### Verification-first ordering
 

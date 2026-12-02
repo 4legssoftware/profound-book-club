@@ -62,6 +62,9 @@ For **pre-implementation doc prep** (epic alignment, split recommendation, segme
 - Work through **one segment at a time** — segments are independently deployable, independently reviewable, **and independently shippable**
 - **After each segment completes:**
   1. Run lint and build locally to verify the segment doesn't break the build
+  1b. Run the segment's **Verify** check (a behavioral check on dev, using a probe object if nothing real exists yet).
+      If the checklist has no such check, write one and get the user's agreement before the review gate. Record the
+      result in the story doc when you tick the box.
   2. Show the user the `git diff --staged` or `git diff HEAD~1..HEAD` for that segment
   3. Ask explicitly: **"Segment [N] is complete and builds cleanly. Review the changes, then confirm before I proceed to Segment [N+1]"**
   4. **Wait for explicit user approval** ("proceed", "looks good", "continue", etc.) before proceeding
