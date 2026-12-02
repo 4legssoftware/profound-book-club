@@ -19,15 +19,15 @@ elsewhere on the site.
 
 ## Acceptance Criteria
 
-- [ ] A search box matches resource titles and descriptions (case-insensitive)
-- [ ] A book filter lists the books that have resources. A topic filter lists the catalog's topics
-- [ ] Search, book, and topic combine
-- [ ] The state is kept in `?book=&topic=&q=`. Loading a URL with those parameters applies them
-- [ ] Clicking a related book on a resource applies that book's filter
-- [ ] A reset control clears all filters. A live result count reads e.g. `12 resources of 80`
-- [ ] An empty result shows `No matching resources` with a way to clear the filters
-- [ ] With JavaScript off, the page still lists every resource
-- [ ] Filtering logic has unit tests (book, topic, combined with search), mirroring the prototype's `resources.test.ts`
+- [x] A search box matches resource titles and descriptions (case-insensitive)
+- [x] A book filter lists the books that have resources. A topic filter lists the catalog's topics
+- [x] Search, book, and topic combine
+- [x] The state is kept in `?book=&topic=&q=`. Loading a URL with those parameters applies them
+- [x] Clicking a related book on a resource applies that book's filter
+- [x] A reset control clears all filters. A live result count reads e.g. `12 resources of 80`
+- [x] An empty result shows `No matching resources` with a way to clear the filters
+- [x] With JavaScript off, the page still lists every resource
+- [x] Filtering logic has unit tests (book, topic, combined with search), mirroring the prototype's `resources.test.ts`
 
 ## Scope
 
@@ -138,7 +138,7 @@ change yet).
       build, and `cdk-test`.
 - [x] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, and `pnpm test`.
 - [x] Commit and push to `main`: `[sc-631] Add unit tests for resource filters`. No `[skip ci]`.
-- [ ] That pipeline is green (`unit-test` job passes) before Segment 2.
+- [x] That pipeline is green (`unit-test` job passes) before Segment 2.
 
 ### Segment 2 — Filter UI, URL sync, related-book links, empty state (`profound-book-club`)
 
@@ -163,16 +163,20 @@ Ship the visitor-facing filters. SSR still emits the full list; the script appli
       deep links such as `/resources?book=leaders-handbook` and a combined `book` + `topic` + `q` URL. Confirm before
       commit.
 - [x] Commit and push to `main`: `[sc-631] Add search and filters on the Resources page`. No `[skip ci]`.
-- [ ] That pipeline is green through Production. Spot-check `https://profound-book-club.org/resources` and one
+- [x] That pipeline is green through Production. Spot-check `https://profound-book-club.org/resources` and one
       filtered URL.
 
 ### Final
 
-- [ ] Segment 2's pipeline run is green. Dev was checked before the Segment 2 push.
-- [ ] Coverage: `filterResources` unit tests in CI; build/smoke still cover `/resources`. No CDK change.
-- [ ] Long files: if `resources.astro`, the new client script, or `resources.css` exceeds ~200 lines and is hard to
-      follow, split in its own segment, push, and wait for that pipeline. Leave a compact script alone.
-- [ ] Story-kickoff alignment: questions answered; Segment 1 lands tests + CI; Segment 2 lands UI and URL sync.
+- [x] Segment 2's pipeline run is green (`e427cd8`, Main success). Dev was checked before the Segment 2 push.
+      Prod spot-check: `/resources` and
+      `/resources?book=leaders-handbook&topic=Leadership%20%26%20culture&q=abandon` → `1 resource of 13`.
+- [x] Coverage: `filterResources` unit tests in the parallel `unit-test` CI job; build/smoke still cover
+      `/resources`. No CDK change.
+- [x] Long files: `resources.astro` 177, `resource-filters.ts` 94, `resources.css` 326, `resources.ts` 225. CSS is
+      over ~200 but one cohesive page stylesheet (intro → filters → rows → responsive); not hard enough to follow to
+      warrant a split segment. Script left compact.
+- [x] Story-kickoff alignment: questions answered; Segment 1 lands tests + CI; Segment 2 lands UI and URL sync.
 
 ## Notes
 
