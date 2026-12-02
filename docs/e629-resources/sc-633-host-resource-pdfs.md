@@ -18,18 +18,18 @@ the Resources page. Keep those objects out of `aws s3 sync dist/ … --delete`.
 
 ## Acceptance Criteria
 
-- [ ] PDFs live somewhere the application deploy's `aws s3 sync dist/ … --delete` cannot remove them (or ship inside
+- [x] PDFs live somewhere the application deploy's `aws s3 sync dist/ … --delete` cannot remove them (or ship inside
       `dist/`, per question 1)
-- [ ] PDFs are served over HTTPS by the existing distribution, from S3 through Origin Access Control (OAC), under a
+- [x] PDFs are served over HTTPS by the existing distribution, from S3 through Origin Access Control (OAC), under a
       path that doesn't collide with the `/resources/` page
-- [ ] Responses carry `Content-Type: application/pdf`, `Content-Disposition: inline`, and `X-Content-Type-Options:
+- [x] Responses carry `Content-Type: application/pdf`, `Content-Disposition: inline`, and `X-Content-Type-Options:
       nosniff`
-- [ ] Uploading PDFs is repeatable for dev, stage, and prod
-- [ ] Each resource with a permitted PDF shows an `Open PDF` link that opens in a new tab. Others still read `Not yet
+- [x] Uploading PDFs is repeatable for dev, stage, and prod
+- [x] Each resource with a permitted PDF shows an `Open PDF` link that opens in a new tab. Others still read `Not yet
       available`
-- [ ] Before publishing, document metadata (author, comments) is stripped. Sources arrive as PDF
-- [ ] CDK assertions cover any new bucket or behavior
-- [ ] Smoke tests check that one PDF URL returns 200 with `application/pdf`
+- [x] Before publishing, document metadata (author, comments) is stripped. Sources arrive as PDF
+- [x] CDK assertions cover any new bucket or behavior
+- [x] Smoke tests check that one PDF URL returns 200 with `application/pdf`
 
 ## Scope
 
@@ -198,8 +198,8 @@ No PDF bytes. Safe to ship before permission is confirmed.
       `AWS_PROFILE` set on the command for dev, stage, and prod. Say that delete is one catalog id at a time. Say
       that a linked title also needs its catalog `files` entry cleared in the same change.
 - [x] `pnpm run lint` and `pnpm run format:check`. From `infrastructure/`: `pnpm run test`.
-- [ ] Commit and push to `main`: `[sc-633] Keep resource PDFs out of the site sync`. No `[skip ci]`.
-- [ ] That pipeline is green through Production before Segment 3. A content deploy after this must not be able to
+- [x] Commit and push to `main`: `[sc-633] Keep resource PDFs out of the site sync`. No `[skip ci]`.
+- [x] That pipeline is green through Production before Segment 3. A content deploy after this must not be able to
       delete `resource-files/`.
 
 ### Segment 3 — Leader's Handbook PDFs, Resources links, and smoke (`profound-book-club`)
@@ -227,21 +227,21 @@ stage, and prod. Germ Theory stays on SPC Press.
 - [x] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`). On
       `https://dev.profound-book-club.org/resources`, each of the 12 titles shows `Open PDF` and opens its dev file
       in a new tab. Confirm the dev content deploy did not remove `resource-files/`.
-- [ ] Commit and push to `main`: `[sc-633] Link the Leader's Handbook resource PDFs`. No `[skip ci]`.
-- [ ] That pipeline is green through Production. Spot-check `Open PDF` on
+- [x] Commit and push to `main`: `[sc-633] Link the Leader's Handbook resource PDFs`. No `[skip ci]`.
+- [x] That pipeline is green through Production. Spot-check `Open PDF` on
       `https://profound-book-club.org/resources` for a few of the 12, and one PDF URL on stage.
 
 ### Final
 
-- [ ] Segment 3's pipeline run is green. Dev was checked before the segment 3 push. Stage and prod already had the
+- [x] Segment 3's pipeline run is green. Dev was checked before the segment 3 push. Stage and prod already had the
       12 objects before that push.
-- [ ] CDK coverage is the assertion updates from segment 1 (behavior, OAC origin, PDF response headers). No new
+- [x] CDK coverage is the assertion updates from segment 1 (behavior, OAC origin, PDF response headers). No new
       application unit-test runner. Smoke covers the one PDF URL.
-- [ ] `docs/external-links.md` still matches the built off-site links. The new href is own-host and stays out of that
+- [x] `docs/external-links.md` still matches the built off-site links. The new href is own-host and stays out of that
       list.
-- [ ] Long files: if `cloudfront-distribution.ts` or the headers module is past ~200 lines and hard to follow, split
+- [x] Long files: if `cloudfront-distribution.ts` or the headers module is past ~200 lines and hard to follow, split
       it in its own segment, push, and wait for that pipeline.
-- [ ] Story-kickoff alignment: questions 1–6 are answered in this doc. Later kits use `scripts/resource-pdfs.sh`
+- [x] Story-kickoff alignment: questions 1–6 are answered in this doc. Later kits use `scripts/resource-pdfs.sh`
       with `AWS_PROFILE` set for the target account. sc-634 is untouched. Germ Theory stays on SPC Press, including
       the current-book link.
 
