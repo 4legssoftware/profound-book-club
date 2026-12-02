@@ -81,26 +81,24 @@ Repo: `profound-book-club` only.
 
 ## Questions
 
-1. **Credit vs Sources line** — AC/epic require crediting Dennis Sergent / The Sergent Results Group with
-   sergentresults.com. The prototype also shows a Sources line (Sergent + SPC Press), which matches `/resources` and
-   honestly covers Germ Theory (Tribus / SPC Press). Prefer: companion credit sentence (or Sources) that includes the
-   Sergent link, plus SPC Press in the same Sources line as `/resources`, so one home-page pattern matches the catalog
-   page. Confirm copy shape at kickoff.
-2. **Unavailable-title deep link** — Recommend prototype behavior:
+1. **Credit vs Sources line** — Decided: Sources line only, matching the prototype / `/resources` (and the kickoff
+   screenshot): `Sources:` with linked The Sergent Results Group · SPC Press & Dr. Donald J. Wheeler from
+   `resourceSources`. That covers the AC credit to Sergent Results Group via sergentresults.com. No separate Dennis
+   credit sentence.
+2. **Unavailable-title deep link** — Decided: prototype behavior —
    `/resources?book={currentId}&q={encodeURIComponent(resource.title)}` (no hash; rows have `data-resource-id` only).
    Today every `leaders-handbook` title has a permitted PDF, so this path is latent until a thinner kit is current.
-3. **Binding current book → catalog** — Recommend: resolve `currentBookId` from `chronology.find((b) => b.current)?.id`
-   (fail closed / hide block if missing). Do **not** add `resourceBookId` on `currentBook` — rotation already flips
-   chronology `current`, which satisfies “no extra editing beyond the catalog.”
-4. **Per-row attribution** — sc-639 showed `— Myron Tribus` under the title. Prototype list is titles only; AC does not
-   require per-row credits. Recommend titles only; author/host credit lives on `/resources` and in the block Sources /
-   Dennis line.
-5. **Companion intro blurb** — Prototype: “Companion presentations, tools, and selected readings…”. AC does not
-   require it. Include a short blurb (with or without the Dennis credit inline) or label + Sources only?
-6. **Empty-block verify** — Live current book always has catalog rows today. Recommend: before commit, locally build
-   once with a temporary override to a book id that has zero resources (e.g. `demings-journey`), confirm
-   `.current-resources` is absent in `dist/index.html`, restore; on **dev**, verify the populated Leader's Handbook
-   list, PDF opens, Germ Theory → SPC Press, and `Browse resources →`.
+3. **Binding current book → catalog** — Decided: resolve `currentBookId` from
+   `chronology.find((b) => b.current)?.id` (fail closed / hide block if missing). Do **not** add `resourceBookId` on
+   `currentBook` — rotation already flips chronology `current`, which satisfies “no extra editing beyond the catalog.”
+4. **Per-row attribution** — Decided: titles only. Author/host credit lives on `/resources` and in the block Sources
+   line. Drop the sc-639 per-row `— Myron Tribus` (and any similar) attribution under list items.
+5. **Companion intro blurb** — Decided: include the prototype blurb under the label — “Companion presentations,
+   tools, and selected readings, handy to read alongside this selection.” (kickoff screenshot). No Dennis credit in
+   the blurb; Sources line handles attribution.
+6. **Empty-block verify** — Decided: skip the local empty-hide probe for this story. Ship the conditional (hide when
+   the filtered list is empty); defer observing the empty state until a future current book has no catalog resources
+   (next book's schedule / rotation). On **dev**, verify only the populated Leader's Handbook path.
 
 ## Implementation Checklist
 
@@ -112,11 +110,12 @@ Independently shippable visitor surface. Hosting and `?book=` already work.
 - [ ] In `CurrentBook.astro`, import the catalog helpers (`resources` / `filterResources` / `permittedFiles`, plus
       credit/Sources exports as decided). Resolve the current book id per question 3. Build the related list with
       `filterResources(resources, { book: currentBookId })` (or equivalent).
-- [ ] Replace the `currentBook.resources` block: show `Additional Resources` only when the list is non-empty. For each
-      resource, if `permittedFiles(resource)[0]` exists, link the title to that URL with `target="_blank"` and
-      `rel="noopener noreferrer"`; otherwise link to the Resources entry per question 2. End with
-      `Browse resources →` → `/resources?book={currentBookId}`. Apply credit / Sources / blurb per questions 1 and 5.
-      Drop per-row attribution if question 4 says titles only.
+- [ ] Replace the `currentBook.resources` block: show `Additional Resources` only when the list is non-empty. Under the
+      label, the companion blurb (question 5). For each resource, if `permittedFiles(resource)[0]` exists, link the
+      title to that URL with `target="_blank"` and `rel="noopener noreferrer"`; otherwise link to
+      `/resources?book={currentBookId}&q={title}` (question 2). Titles only — no per-row attribution (question 4). End
+      with `Browse resources →` → `/resources?book={currentBookId}`, then the Sources line from `resourceSources`
+      (question 1).
 - [ ] Remove `resources`, `BookResource`, and the Germ Theory-only list from `currentBook.ts`. Keep the Week 8 schedule
       `url` pointing at the SPC Press PDF (schedule is out of scope).
 - [ ] Styles: browse link + Sources (and blurb if kept) in `current-book.css`; stay within the existing visual system.
@@ -127,17 +126,17 @@ Independently shippable visitor surface. Hosting and `?book=` already work.
 - [ ] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm test`, `pnpm run build`, then
       `pnpm run check-external-links`.
 - [ ] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`).
-- [ ] **Verify (dev + local empty probe):**
+- [ ] **Verify (dev):**
       1. Open `https://dev.profound-book-club.org/#current`. Confirm Additional Resources lists every
-         `leaders-handbook` catalog title (12 Sergent + Germ Theory), sorted like `/resources`.
+         `leaders-handbook` catalog title (12 Sergent + Germ Theory), sorted like `/resources`, with the companion
+         blurb, Browse link, and Sources line.
       2. Click a Sergent title → opens `/resource-files/{id}.pdf` in a new tab (inline PDF). Click Germ Theory → SPC
          Press PDF in a new tab.
-      3. Confirm Dennis / Sergent credit links to `https://www.sergentresults.com/` (and SPC Sources if decided).
+      3. Confirm Sources links: The Sergent Results Group → `https://www.sergentresults.com/`; SPC Press →
+         `https://www.spcpress.com/`.
       4. Click `Browse resources →` → `https://dev.profound-book-club.org/resources?book=leaders-handbook` with that
          book filtered.
-      5. Empty hide (question 6): local build with a zero-resource book id override; `.current-resources` absent from
-         `dist/index.html`; restore before commit.
-      Record results in this doc when ticking.
+      Empty hide deferred (question 6). Record results in this doc when ticking.
 - [ ] Commit and push to `main`: `[sc-634] List current-book resources with direct PDF links`. No `[skip ci]`.
 - [ ] That pipeline is green through Production. Spot-check `#current` and `Browse resources →` on
       `https://profound-book-club.org/`.
