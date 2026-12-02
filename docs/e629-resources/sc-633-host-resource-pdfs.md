@@ -207,24 +207,24 @@ No PDF bytes. Safe to ship before permission is confirmed.
 All 12 Sergent files, then the page and the smoke check in the same commit, after the objects are already on dev,
 stage, and prod. Germ Theory stays on SPC Press.
 
-- [ ] Strip author and comment metadata from each of the 12 PDFs. Copy them to `resource-pdfs/{catalog-id}.pdf` using
+- [x] Strip author and comment metadata from each of the 12 PDFs. Copy them to `resource-pdfs/{catalog-id}.pdf` using
       the ids in question 3. Do not commit them. Do not add a Germ Theory file.
-- [ ] Publish to dev with `AWS_PROFILE=profound-book-club-dev ./scripts/resource-pdfs.sh publish`. `curl -I` one dev
+- [x] Publish to dev with `AWS_PROFILE=profound-book-club-dev ./scripts/resource-pdfs.sh publish`. `curl -I` one dev
       URL (`/resource-files/abandon-performance-appraisals.pdf`) and confirm 200, `application/pdf`,
       `Content-Disposition: inline`, and `nosniff`. Open it in a browser tab and confirm the built-in viewer. `list`
       shows all 12 keys.
-- [ ] Publish the same files to stage and to prod with the same script and `AWS_PROFILE=profound-book-club-stage` or
+- [x] Publish the same files to stage and to prod with the same script and `AWS_PROFILE=profound-book-club-stage` or
       `profound-book-club-prod`. Confirm the three headers on one file per host before the commit below. The next
       content deploy must use the segment 2 exclude.
-- [ ] Allow `/resource-files/{id}.pdf` through `permittedFiles`, still PDF-only, and still allow an `https://` URL.
+- [x] Allow `/resource-files/{id}.pdf` through `permittedFiles`, still PDF-only, and still allow an `https://` URL.
       Set `files` on each of the 12 rows to
       `{ format: 'PDF', url: '/resource-files/{id}.pdf', permitted: true }`. Leave Germ Theory on the SPC Press URL.
-- [ ] Extend smoke so `GET /resource-files/abandon-performance-appraisals.pdf` returns 200 and `Content-Type` contains
+- [x] Extend smoke so `GET /resource-files/abandon-performance-appraisals.pdf` returns 200 and `Content-Type` contains
       `application/pdf`. Also assert `Content-Disposition: inline` and `X-Content-Type-Options: nosniff`.
-- [ ] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm run build`, and
+- [x] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm run build`, and
       `pnpm run check-external-links`. Do not add the new PDF hrefs to `docs/external-links.md` (own-host URLs are
       excluded). The Germ Theory SPC Press row stays as it is.
-- [ ] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`). On
+- [x] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`). On
       `https://dev.profound-book-club.org/resources`, each of the 12 titles shows `Open PDF` and opens its dev file
       in a new tab. Confirm the dev content deploy did not remove `resource-files/`.
 - [ ] Commit and push to `main`: `[sc-633] Link the Leader's Handbook resource PDFs`. No `[skip ci]`.

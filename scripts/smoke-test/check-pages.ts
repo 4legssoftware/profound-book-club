@@ -1,5 +1,5 @@
 import { upcomingBook } from '../../src/content/upcomingBook.js';
-import { fetchPage } from './http.js';
+import { fetchPage, type FetchResult } from './http.js';
 import type { Results } from './results.js';
 
 const PAGES = ['/', '/conversations', '/resources'];
@@ -91,4 +91,46 @@ export async function checkPages(origin: URL, results: Results): Promise<void> {
       checkResourcesPageContent(fullUrl, body, results);
     }
   }
+
+  await checkResourcePdf(origin, results);
+}
+
+const RESOURCE_PDF_PATH = '/resource-files/abandon-performance-appraisals.pdf';
+
+function headerValue(headers: FetchResult['headers'], name: string): string {
+  const value = headers[name];
+  if (Array.isArray(value)) {
+    return value.join(',');
+  }
+  return value ?? '';
+}
+
+async function checkResourcePdf(origin: URL, results: Results): Promise<void> {
+  const { fullUrl, statusCode, headers, error } = await fetchPage(origin, RESOURCE_PDF_PATH);
+  if (error) {
+    results.fail(`${fullUrl} - ${error}`);
+    return;
+  }
+  if (statusCode !== 200) {
+    results.fail(`${fullUrl} - ${statusCode}`);
+    return;
+  }
+
+  const contentType = headerValue(headers, 'content-type');
+  const disposition = headerValue(headers, 'content-disposition');
+  const contentTypeOptions = headerValue(headers, 'x-content-type-options');
+  if (!contentType.includes('application/pdf')) {
+    results.fail(`${fullUrl} - Content-Type ${contentType || 'missing'}`);
+    return;
+  }
+  if (!disposition.includes('inline')) {
+    results.fail(`${fullUrl} - Content-Disposition ${disposition || 'missing'}`);
+    return;
+  }
+  if (contentTypeOptions.toLowerCase() !== 'nosniff') {
+    results.fail(`${fullUrl} - X-Content-Type-Options ${contentTypeOptions || 'missing'}`);
+    return;
+  }
+
+  results.pass(`${fullUrl} - pdf response`);
 }

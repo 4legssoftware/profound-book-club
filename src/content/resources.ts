@@ -140,18 +140,21 @@ const sergentEntries: {
   },
 ];
 
-const sergentResources: Resource[] = sergentEntries.map((entry) => ({
-  id: entry.title
+const sergentResources: Resource[] = sergentEntries.map((entry) => {
+  const id = entry.title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, ''),
-  title: entry.title,
-  attribution: 'Dennis Sergent · The Sergent Results Group',
-  description: entry.description,
-  bookIds: entry.books,
-  topics: [entry.topic],
-  files: [],
-}));
+    .replace(/^-|-$/g, '');
+  return {
+    id,
+    title: entry.title,
+    attribution: 'Dennis Sergent · The Sergent Results Group',
+    description: entry.description,
+    bookIds: entry.books,
+    topics: [entry.topic],
+    files: [{ format: 'PDF', url: `/resource-files/${id}.pdf`, permitted: true }],
+  };
+});
 
 const otherResources: Resource[] = [
   {
@@ -181,7 +184,13 @@ export const resources: Resource[] = [...sergentResources, ...otherResources];
 export const resourceTopics = [...new Set(resources.flatMap((resource) => resource.topics))].sort();
 
 export function permittedFiles(resource: Resource) {
-  return resource.files.filter((file) => file.permitted && /^https:\/\//.test(file.url));
+  const hostedPdf = `/resource-files/${resource.id}.pdf`;
+  return resource.files.filter(
+    (file) =>
+      file.permitted &&
+      file.format === 'PDF' &&
+      (file.url === hostedPdf || /^https:\/\//.test(file.url)),
+  );
 }
 
 export function filterResources(
