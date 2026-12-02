@@ -52,7 +52,7 @@ Repo: `profound-book-club` only.
 - Catalog today pairs resources with `leaders-handbook`, `new-economics`, `win-win`, and `out-of-the-crisis` only.
   Conversation `relatedBookId`s are a disjoint set (e.g. `leadership-is-language`, `demings-journey`, …). **No
   chronology row currently gets both pills.** Dual-pill layout still ships in this story so later kits / reviews do
-  not require a follow-up; verify with a local probe (see checklist).
+  not require a follow-up; dual-pill layout follows the column stack (question 3 — no forced probe).
 
 **Prototype reference (`profound-conversations`):**
 
@@ -72,16 +72,13 @@ Repo: `profound-book-club` only.
 
 ## Questions
 
-1. **Pill layout when both are present** — Prefer prototype: keep pills as siblings in `.chron-body`'s column stack
-   (same classes, vertical gap). “Next to” means companion in the row body, not a forced horizontal pair. Confirm or
-   choose a horizontal `flex-wrap` row instead.
-2. **Label copy** — Prefer always `See resources` (prototype + Shortcut AC), never a count. Confirm.
-3. **Dual-pill verify with today's catalog** — No live row has both pills. Prefer a **local probe** during Segment 1
-   review: temporarily force both links on one chronology item in the built HTML (or DevTools), check mobile width
-   (~375px), then discard without committing the force. Confirm that approach, or accept column-stack as sufficient
-   without a visual dual probe.
-4. **Conventions doc** — Prefer updating `docs/content-conventions.md` in the same segment to mention `See resources`
-   beside the existing conversation pill note. Confirm.
+1. **Pill layout when both are present** — Decided: column stack in `.chron-body` (prototype / Lovable). Conversation
+   pill above, resources pill below; same classes and vertical gap. Not a horizontal `flex-wrap` row.
+2. **Label copy** — Decided: always `See resources` (no count).
+3. **Dual-pill verify with today's catalog** — Decided: column stack is enough; no dual-pill visual probe. Verify
+   resources pills and conversation pills on the rows that have each today.
+4. **Conventions doc** — Decided: update `docs/content-conventions.md` in the same segment to mention `See resources`
+   beside the conversation pill note.
 
 ## Implementation Checklist
 
@@ -89,13 +86,12 @@ Repo: `profound-book-club` only.
 
 Ship the visitor-facing pills. Independently shippable once filters already honor `?book=`.
 
-- [ ] Questions 1–4 are decided in this doc.
+- [x] Questions 1–4 are decided in this doc.
 - [ ] In `Chronology.astro`, import the catalog (or a tiny helper) and, for each book with at least one resource,
       render a `See resources` link to `/resources?book={book.id}` using the same pill classes as the conversation
       link. Rows with no resources get no resources pill.
-- [ ] Layout matches question 1 (default: stacked siblings in `.chron-body`). Adjust CSS only if both pills need a
-      wrap group for mobile.
-- [ ] Update `docs/content-conventions.md` if question 4 is yes.
+- [ ] Layout: stacked siblings in `.chron-body` (question 1). No horizontal wrap group.
+- [ ] Update `docs/content-conventions.md` for `See resources` (question 4).
 - [ ] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm test`, and `pnpm run build`. Run
       `pnpm run check-external-links` if any new absolute visitor URL appeared (expect none).
 - [ ] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`).
@@ -107,8 +103,7 @@ Ship the visitor-facing pills. Independently shippable once filters already hono
          `https://dev.profound-book-club.org/resources?book=leaders-handbook` with that book's resources filtered
          (count shows filtered `N resources of M`).
       3. Confirm a conversation pill still works (e.g. *Leadership Is Language* → `/conversations`).
-      4. Dual-pill mobile: per question 3 — probe or document column-stack; expected: both pills readable, no
-         overflow/clip at ~375px width.
+      4. Dual-pill mobile: skipped per question 3 (column stack accepted without a forced dual-row probe).
 - [ ] Commit and push to `main`: `[sc-632] Link chronology rows to filtered resources`. No `[skip ci]`.
 - [ ] That pipeline is green through Production. Spot-check
       `https://profound-book-club.org/#book-leaders-handbook` and the filtered Resources URL.
