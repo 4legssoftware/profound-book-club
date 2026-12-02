@@ -84,10 +84,11 @@ the new behavior, and smoke-check one PDF URL.
 
 ### 5. List the current book's resources with direct PDF links [sc-634]
 
-Add the `Additional Resources` block to the current-book section. It lists that book's resources, credits Dennis
-Sergent, and ends with `Browse resources →` (`/resources?book={current id}`). A title with a permitted PDF links
-straight to the PDF and opens it in a new tab. A title without one links to its entry on the Resources page. The block
-follows the current book through rotation without extra editing beyond the catalog.
+See [sc-634](sc-634-list-current-book-resources.md). Add the `Additional Resources` block to the current-book section.
+It lists that book's resources, credits Dennis Sergent, and ends with `Browse resources →`
+(`/resources?book={current id}`). A title with a permitted PDF links straight to the PDF and opens it in a new tab. A
+title without one links to its entry on the Resources page. The block follows the current book through rotation without
+extra editing beyond the catalog.
 
 ### 6. Announce *Signals & Levers* and add *The Germ Theory of Management* [sc-639]
 
