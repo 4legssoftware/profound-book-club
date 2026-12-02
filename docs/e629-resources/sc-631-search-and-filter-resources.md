@@ -162,7 +162,7 @@ Ship the visitor-facing filters. SSR still emits the full list; the script appli
       `https://dev.profound-book-club.org/resources`: filters, count, reset, related-book click, empty state, and
       deep links such as `/resources?book=leaders-handbook` and a combined `book` + `topic` + `q` URL. Confirm before
       commit.
-- [ ] Commit and push to `main`: `[sc-631] Add search and filters on the Resources page`. No `[skip ci]`.
+- [x] Commit and push to `main`: `[sc-631] Add search and filters on the Resources page`. No `[skip ci]`.
 - [ ] That pipeline is green through Production. Spot-check `https://profound-book-club.org/resources` and one
       filtered URL.
 
