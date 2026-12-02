@@ -137,7 +137,7 @@ change yet).
       that runs `pnpm test`. Wire it into `main.yml` deploy `needs` and the final status aggregation alongside lint,
       build, and `cdk-test`.
 - [x] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, and `pnpm test`.
-- [ ] Commit and push to `main`: `[sc-631] Add unit tests for resource filters`. No `[skip ci]`.
+- [x] Commit and push to `main`: `[sc-631] Add unit tests for resource filters`. No `[skip ci]`.
 - [ ] That pipeline is green (`unit-test` job passes) before Segment 2.
 
 ### Segment 2 — Filter UI, URL sync, related-book links, empty state (`profound-book-club`)
