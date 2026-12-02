@@ -21,14 +21,14 @@ the catalog (and the usual chronology `current` flip) — no parallel resource l
 
 ## Acceptance Criteria
 
-- [ ] The current-book section shows `Additional Resources`, crediting Dennis Sergent / The Sergent Results Group with a
+- [x] The current-book section shows `Additional Resources`, crediting Dennis Sergent / The Sergent Results Group with a
       link to sergentresults.com
-- [ ] It lists every catalog resource related to the current book
-- [ ] A title with a permitted PDF links straight to the PDF and opens it in a new tab
-- [ ] A title without one links to its entry on the Resources page
-- [ ] The block ends with `Browse resources →`, linking to `/resources?book={current book id}`
-- [ ] When the current book has no resources, the block is hidden
-- [ ] The block follows the current book through rotation, with no extra editing beyond the catalog
+- [x] It lists every catalog resource related to the current book
+- [x] A title with a permitted PDF links straight to the PDF and opens it in a new tab
+- [x] A title without one links to its entry on the Resources page
+- [x] The block ends with `Browse resources →`, linking to `/resources?book={current book id}`
+- [x] When the current book has no resources, the block is hidden
+- [x] The block follows the current book through rotation, with no extra editing beyond the catalog
 
 ## Scope
 
@@ -140,18 +140,22 @@ Independently shippable visitor surface. Hosting and `?book=` already work.
       Recorded: 13 titles on `#current` (12 `/resource-files/…` + Germ Theory SPC Press); blurb, Browse →
       `?book=leaders-handbook`, Sources both linked; `curl -I` on
       `/resource-files/abandon-performance-appraisals.pdf` → 200, `application/pdf`, `inline`, `nosniff`.
-- [ ] Commit and push to `main`: `[sc-634] List current-book resources with direct PDF links`. No `[skip ci]`.
-- [ ] That pipeline is green through Production. Spot-check `#current` and `Browse resources →` on
+- [x] Commit and push to `main`: `[sc-634] List current-book resources with direct PDF links`. No `[skip ci]`.
+      (`e16117e`)
+- [x] That pipeline is green through Production. Spot-check `#current` and `Browse resources →` on
       `https://profound-book-club.org/`.
+      Pipeline: [Main success](https://github.com/4legssoftware/profound-book-club/actions/runs/46975100522).
+      Prod: 12 hosted PDF titles + Germ Theory, Browse → `?book=leaders-handbook`, Sources both present.
 
 ### Final
 
-- [ ] Segment 1's pipeline run is green. Dev was checked before the push; prod spot-check done.
-- [ ] Coverage: no new unit-test runner required unless a tiny helper is extracted and fits `resources.test.ts`.
-      Build, external-links, and smoke still cover `/`. No CDK change.
-- [ ] Long files: if `current-book.css` is past ~200 and harder to follow after the new rules, split in its own
-      segment, commit, push, and wait for that pipeline. `CurrentBook.astro` should stay well under 200.
-- [ ] Story-kickoff alignment: questions answered before coding; one shippable segment; Final assumes the push already
+- [x] Segment 1's pipeline run is green (`e16117e`, Main success). Dev was checked before the push; prod spot-check
+      done.
+- [x] Coverage: no new unit tests required (catalog helpers already covered; markup is Astro). Build, external-links,
+      and smoke cover `/`. No CDK change.
+- [x] Long files: `current-book.css` is 339 lines (cover card + schedule + Additional Resources in one page
+      stylesheet) — cohesive enough to leave; `CurrentBook.astro` is 114.
+- [x] Story-kickoff alignment: questions answered before coding; one shippable segment; Final assumes the push already
       happened.
 
 ## Notes
