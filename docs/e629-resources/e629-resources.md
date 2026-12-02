@@ -62,9 +62,10 @@ tests. Add sergentresults.com to the external link check.
 
 ### 2. Search and filter resources by title, book, and topic [sc-631]
 
-Add a search box (title and description), a book filter, and a topic filter, plus a reset control and a live result
-count. Keep the state in `?book=&topic=&q=` so filtered views can be shared and linked to. Clicking a related book on a
-resource applies that book's filter. With JavaScript off, the full list still shows.
+See [sc-631](sc-631-search-and-filter-resources.md). Add a search box (title and description), a book filter, and a
+topic filter, plus a reset control and a live result count. Keep the state in `?book=&topic=&q=` so filtered views can
+be shared and linked to. Clicking a related book on a resource applies that book's filter. With JavaScript off, the
+full list still shows.
 
 ### 3. Link chronology entries to their resources [sc-632]
 
