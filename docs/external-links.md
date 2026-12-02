@@ -60,19 +60,34 @@ checked for **active** only.
 
 ### Resources
 
-Source `src/content/resources.ts` and `src/pages/resources.astro`. Page `/resources`. Checked for **active** only.
-Sergent Results Group is the intro Sources link and each Sergent row attribution. SPC Press & Dr. Donald J. Wheeler is
-the other intro Sources link and the Germ Theory "PDF hosted by" link on `/resources`.
+Source `src/content/resources.ts`, `src/pages/resources.astro`, and `src/components/CurrentBook.astro`. Pages
+`/resources` and `/`. Checked for **active** only. Sergent Results Group and SPC Press & Dr. Donald J. Wheeler appear
+as Sources on both `/resources` and the home Additional Resources block. Sergent Results Group is also each Sergent
+row attribution on `/resources`. SPC Press is also the Germ Theory "PDF hosted by" link on `/resources`.
+
+| Page | Label |
+| ---- | ----- |
+| `/` | Sources · The Sergent Results Group |
+| `/resources` | Sources · The Sergent Results Group |
+| `/resources` | Dennis Sergent · The Sergent Results Group (row attributions) |
 
 - The Sergent Results Group  
   https://www.sergentresults.com/
+
+| Page | Label |
+| ---- | ----- |
+| `/` | Sources · SPC Press & Dr. Donald J. Wheeler |
+| `/resources` | Sources · SPC Press & Dr. Donald J. Wheeler |
+| `/resources` | PDF hosted by SPC Press & Dr. Donald J. Wheeler |
+
 - SPC Press & Dr. Donald J. Wheeler  
   https://www.spcpress.com/
 
 ### Current book
 
-Source `src/content/currentBook.ts`. Page `/` only. Checked for **active** only. Week 8 and the resource title share
-one URL. The attribution line is not a link. `/resources` also links the same PDF via Open PDF.
+Source `src/content/currentBook.ts` (Week 8 schedule) and `src/content/resources.ts` (Additional Resources title
+when the PDF is off-site). Page `/` (and Open PDF on `/resources`). Checked for **active** only. Week 8 and the
+Germ Theory Additional Resources title share one URL.
 
 | Page | Label |
 | ---- | ----- |

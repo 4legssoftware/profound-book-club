@@ -1,7 +1,12 @@
 ---
+import { chronology } from '../content/chronology';
 import { currentBook } from '../content/currentBook';
+import { filterResources, permittedFiles, resourceSources, resources } from '../content/resources';
 import { site } from '../content/site';
 import '../styles/current-book.css';
+
+const currentBookId = chronology.find((book) => book.current)?.id;
+const bookResources = currentBookId ? filterResources(resources, { book: currentBookId }) : [];
 ---
 
 <section id="current">
@@ -59,19 +64,49 @@ import '../styles/current-book.css';
           </div>
         ))}
       </div>
-      {currentBook.resources.length > 0 && (
+      {currentBookId && bookResources.length > 0 && (
         <div class="current-resources">
           <span class="current-resources-label">Additional Resources</span>
+          <p class="current-resources-text">
+            Companion presentations, tools, and selected readings, handy to read alongside this
+            selection.
+          </p>
           <ul class="current-resources-list">
-            {currentBook.resources.map((resource) => (
-              <li>
-                <a href={resource.url} target="_blank" rel="noopener noreferrer">
-                  {resource.title}
-                </a>
-                <span class="current-resources-attribution">— {resource.attribution}</span>
-              </li>
-            ))}
+            {bookResources.map((resource) => {
+              const [file] = permittedFiles(resource);
+              const href = file
+                ? file.url
+                : `/resources?book=${encodeURIComponent(currentBookId)}&q=${encodeURIComponent(resource.title)}`;
+              return (
+                <li>
+                  {file ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      {resource.title}
+                    </a>
+                  ) : (
+                    <a href={href}>{resource.title}</a>
+                  )}
+                </li>
+              );
+            })}
           </ul>
+          <a
+            class="current-resources-link"
+            href={`/resources?book=${encodeURIComponent(currentBookId)}`}
+          >
+            Browse resources →
+          </a>
+          <p class="current-resources-sources">
+            Sources:{' '}
+            {resourceSources.map((source, index) => (
+              <>
+                {index > 0 ? ' · ' : ''}
+                <a href={source.url} target="_blank" rel="noopener noreferrer">
+                  {source.name}
+                </a>
+              </>
+            ))}
+          </p>
         </div>
       )}
     </div>

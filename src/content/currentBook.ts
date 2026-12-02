@@ -6,12 +6,6 @@ export type ScheduleItem = {
   url?: string;
 };
 
-export type BookResource = {
-  title: string;
-  attribution: string;
-  url: string;
-};
-
 const germTheoryOfManagementUrl = 'https://www.spcpress.com/ink/pdf/Germ-Theory-of-Management.pdf';
 
 export const currentBook = {
@@ -50,11 +44,4 @@ export const currentBook = {
       url: germTheoryOfManagementUrl,
     },
   ] satisfies ScheduleItem[],
-  resources: [
-    {
-      title: 'The Germ Theory of Management',
-      attribution: 'Myron Tribus',
-      url: germTheoryOfManagementUrl,
-    },
-  ] satisfies BookResource[],
 };

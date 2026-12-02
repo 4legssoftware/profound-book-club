@@ -106,27 +106,27 @@ Repo: `profound-book-club` only.
 
 Independently shippable visitor surface. Hosting and `?book=` already work.
 
-- [ ] Questions 1–6 are decided in this doc.
-- [ ] In `CurrentBook.astro`, import the catalog helpers (`resources` / `filterResources` / `permittedFiles`, plus
+- [x] Questions 1–6 are decided in this doc.
+- [x] In `CurrentBook.astro`, import the catalog helpers (`resources` / `filterResources` / `permittedFiles`, plus
       credit/Sources exports as decided). Resolve the current book id per question 3. Build the related list with
       `filterResources(resources, { book: currentBookId })` (or equivalent).
-- [ ] Replace the `currentBook.resources` block: show `Additional Resources` only when the list is non-empty. Under the
+- [x] Replace the `currentBook.resources` block: show `Additional Resources` only when the list is non-empty. Under the
       label, the companion blurb (question 5). For each resource, if `permittedFiles(resource)[0]` exists, link the
       title to that URL with `target="_blank"` and `rel="noopener noreferrer"`; otherwise link to
       `/resources?book={currentBookId}&q={title}` (question 2). Titles only — no per-row attribution (question 4). End
       with `Browse resources →` → `/resources?book={currentBookId}`, then the Sources line from `resourceSources`
       (question 1).
-- [ ] Remove `resources`, `BookResource`, and the Germ Theory-only list from `currentBook.ts`. Keep the Week 8 schedule
+- [x] Remove `resources`, `BookResource`, and the Germ Theory-only list from `currentBook.ts`. Keep the Week 8 schedule
       `url` pointing at the SPC Press PDF (schedule is out of scope).
-- [ ] Styles: browse link + Sources (and blurb if kept) in `current-book.css`; stay within the existing visual system.
-- [ ] Update `docs/content-conventions.md`: Additional Resources comes from `resources.ts` filtered by the chronology
+- [x] Styles: browse link + Sources (and blurb if kept) in `current-book.css`; stay within the existing visual system.
+- [x] Update `docs/content-conventions.md`: Additional Resources comes from `resources.ts` filtered by the chronology
       `current` id; no parallel list on `currentBook`.
-- [ ] Update `docs/external-links.md`: home-page credit/Sources anchors for sergentresults.com / spcpress.com as needed;
+- [x] Update `docs/external-links.md`: home-page credit/Sources anchors for sergentresults.com / spcpress.com as needed;
       keep one SPC Press PDF row and name each home / resources label. Own-host `/resource-files/…` stay excluded.
-- [ ] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm test`, `pnpm run build`, then
+- [x] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm test`, `pnpm run build`, then
       `pnpm run check-external-links`.
-- [ ] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`).
-- [ ] **Verify (dev):**
+- [x] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`).
+- [x] **Verify (dev):**
       1. Open `https://dev.profound-book-club.org/#current`. Confirm Additional Resources lists every
          `leaders-handbook` catalog title (12 Sergent + Germ Theory), sorted like `/resources`, with the companion
          blurb, Browse link, and Sources line.
@@ -137,6 +137,9 @@ Independently shippable visitor surface. Hosting and `?book=` already work.
       4. Click `Browse resources →` → `https://dev.profound-book-club.org/resources?book=leaders-handbook` with that
          book filtered.
       Empty hide deferred (question 6). Record results in this doc when ticking.
+      Recorded: 13 titles on `#current` (12 `/resource-files/…` + Germ Theory SPC Press); blurb, Browse →
+      `?book=leaders-handbook`, Sources both linked; `curl -I` on
+      `/resource-files/abandon-performance-appraisals.pdf` → 200, `application/pdf`, `inline`, `nosniff`.
 - [ ] Commit and push to `main`: `[sc-634] List current-book resources with direct PDF links`. No `[skip ci]`.
 - [ ] That pipeline is green through Production. Spot-check `#current` and `Browse resources →` on
       `https://profound-book-club.org/`.

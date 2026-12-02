@@ -8,7 +8,8 @@ change.
 ## Books
 
 There is one current book, in `currentBook.ts`. The chronology is the history. Exactly one chronology row has
-`current: true`, and its title matches the current book.
+`current: true`, and its title matches the current book. Additional Resources on the home page come from
+`resources.ts`, filtered by that chronology `current` id — there is no parallel resource list on `currentBook`.
 
 `upcomingBook` is `null` until the club announces the book after the current one. `null` hides Up Next and its nav
 link. A filled object shows them.
