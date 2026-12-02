@@ -210,7 +210,8 @@ jobs:
           echo "distribution_id=$DIST_ID" >> $GITHUB_OUTPUT
 
       - name: Sync to S3
-        run: aws s3 sync dist/ s3://${{ steps.params.outputs.bucket_name }}/ --delete
+        # resource-files/ is published by scripts/resource-pdfs.sh and must survive --delete.
+        run: aws s3 sync dist/ s3://${{ steps.params.outputs.bucket_name }}/ --delete --exclude 'resource-files/*'
 
       - name: Invalidate CloudFront cache
         id: invalidation
@@ -359,7 +360,8 @@ jobs:
           echo "distribution_id=$DIST_ID" >> $GITHUB_OUTPUT
 
       - name: Sync to S3
-        run: aws s3 sync dist/ s3://${{ steps.params.outputs.bucket_name }}/ --delete
+        # resource-files/ is published by scripts/resource-pdfs.sh and must survive --delete.
+        run: aws s3 sync dist/ s3://${{ steps.params.outputs.bucket_name }}/ --delete --exclude 'resource-files/*'
 
       - name: Invalidate CloudFront cache
         id: invalidation

@@ -160,44 +160,44 @@ Questions 1–6 are decided.
 
 Infra only. No objects and no visitor change. Independently deployable.
 
-- [ ] Questions 1, 4, and 5 are decided in this doc. The path below says `/resource-files/*`; use the chosen path if
+- [x] Questions 1, 4, and 5 are decided in this doc. The path below says `/resource-files/*`; use the chosen path if
       question 4 differs, and stop to rewrite this segment if question 1 is not the shared-bucket prefix.
-- [ ] Extend `infrastructure/test/profound-book-club-stack.test.ts` first. Assert a cache behavior for
+- [x] Extend `infrastructure/test/profound-book-club-stack.test.ts` first. Assert a cache behavior for
       `/resource-files/*` on the existing OAC origin; a second response headers policy with `Content-Disposition:
       inline` and `ContentTypeOptions`; nosniff still on the default policy; no `Content-Disposition` on the default
       policy; noindex still only on dev and stage, on both policies; the www viewer-request function on the PDF
       behavior when a certificate is set. Update `expectSecurityHeaders` so it no longer requires a single policy.
-- [ ] Add the behavior and PDF response headers policy in `infrastructure/lib/`. Reuse one origin object. Share the
+- [x] Add the behavior and PDF response headers policy in `infrastructure/lib/`. Reuse one origin object. Share the
       www function onto that behavior when it exists.
-- [ ] From `infrastructure/`: `pnpm run test` and `pnpm run build`. From the repo root: `pnpm run lint` and
+- [x] From `infrastructure/`: `pnpm run test` and `pnpm run build`. From the repo root: `pnpm run lint` and
       `pnpm run format:check`.
-- [ ] With dev credentials, run `cdk diff` for `ProfoundBookClubStack`. Stop until the diff is confirmed. Then
+- [x] With dev credentials, run `cdk diff` for `ProfoundBookClubStack`. Stop until the diff is confirmed. Then
       `source scripts/pro-dev.sh` and `./scripts/deploy-infrastructure-dev.sh`.
-- [ ] On dev, read the live distribution and the PDF response headers policy. Confirm a cache behavior for
+- [x] On dev, read the live distribution and the PDF response headers policy. Confirm a cache behavior for
       `/resource-files/*` on the website-bucket origin, the www function on that behavior, `Content-Disposition:
       inline`, and `X-Content-Type-Options`. A request for a missing key returns `/404.html` through the default
       behavior, so it does not show `application/pdf`. The first real PDF response is the segment 3 check.
-- [ ] Commit and push to `main`: `[sc-633] Serve resource PDFs with inline PDF headers`. No `[skip ci]`.
-- [ ] That pipeline is green through Production before Segment 2.
+- [x] Commit and push to `main`: `[sc-633] Serve resource PDFs with inline PDF headers`. No `[skip ci]`.
+- [x] That pipeline is green through Production before Segment 2.
 
 ### Segment 2 — Keep the prefix across content deploys, and add the upload script (`profound-book-club`)
 
 No PDF bytes. Safe to ship before permission is confirmed.
 
-- [ ] Add `--exclude 'resource-files/*'` to the `--delete` sync in `scripts/deploy-content-dev.sh` and to both content
+- [x] Add `--exclude 'resource-files/*'` to the `--delete` sync in `scripts/deploy-content-dev.sh` and to both content
       sync steps in `.github/workflows/main.yml` (stage and prod).
-- [ ] Add `scripts/resource-pdfs.sh` for all three environments. Require `AWS_PROFILE` and refuse to run when it is
+- [x] Add `scripts/resource-pdfs.sh` for all three environments. Require `AWS_PROFILE` and refuse to run when it is
       unset. Do not assign a profile inside the script, and do not call `load_cdk_aws_credentials`. Read the bucket
       and distribution id from `ProfoundBookClubStack` in `us-east-2`. Subcommands: `publish` (sync `resource-pdfs/`
       onto `resource-files/` without `--delete`, set `Content-Type: application/pdf` and `Content-Disposition:
       inline`, invalidate `/resource-files/*`, fail if the local directory is missing or empty), `list` (list that
       prefix), and `delete <catalog-id>` (remove only `resource-files/<catalog-id>.pdf`, invalidate that path, reject
       a slash or any extra argument).
-- [ ] Gitignore `resource-pdfs/`.
-- [ ] Add `docs/runbooks/resource-pdfs-runbook.md`. Show `publish`, `list`, and `delete <catalog-id>` with
+- [x] Gitignore `resource-pdfs/`.
+- [x] Add `docs/runbooks/resource-pdfs-runbook.md`. Show `publish`, `list`, and `delete <catalog-id>` with
       `AWS_PROFILE` set on the command for dev, stage, and prod. Say that delete is one catalog id at a time. Say
       that a linked title also needs its catalog `files` entry cleared in the same change.
-- [ ] `pnpm run lint` and `pnpm run format:check`. From `infrastructure/`: `pnpm run test`.
+- [x] `pnpm run lint` and `pnpm run format:check`. From `infrastructure/`: `pnpm run test`.
 - [ ] Commit and push to `main`: `[sc-633] Keep resource PDFs out of the site sync`. No `[skip ci]`.
 - [ ] That pipeline is green through Production before Segment 3. A content deploy after this must not be able to
       delete `resource-files/`.

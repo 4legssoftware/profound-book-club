@@ -13,6 +13,7 @@ node_modules/
 
 dist/
 .astro/
+resource-pdfs/
 
 # pnpm
 pnpm-debug.log*

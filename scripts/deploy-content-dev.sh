@@ -24,7 +24,8 @@ fi
 
 echo "✅ Deploying site content to s3://$BUCKET/ ..."
 pnpm run build
-aws s3 sync dist/ "s3://${BUCKET}/" --delete
+# resource-files/ is published by scripts/resource-pdfs.sh and must survive --delete.
+aws s3 sync dist/ "s3://${BUCKET}/" --delete --exclude 'resource-files/*'
 
 if [ -n "$DIST_ID" ] && [ "$DIST_ID" != "None" ]; then
   echo "🔄 Invalidating CloudFront cache ($DIST_ID)..."
