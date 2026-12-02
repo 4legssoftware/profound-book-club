@@ -17,10 +17,10 @@ that book. The pill matches the existing `See conversation` style and stays read
 
 ## Acceptance Criteria
 
-- [ ] A chronology row with at least one resource shows `See resources`, linking to `/resources?book={id}`
-- [ ] Rows with no resources show no pill
-- [ ] The pill sits next to the existing `See conversation` pill and matches its style
-- [ ] A row with both pills lays out cleanly on mobile
+- [x] A chronology row with at least one resource shows `See resources`, linking to `/resources?book={id}`
+- [x] Rows with no resources show no pill
+- [x] The pill sits next to the existing `See conversation` pill and matches its style
+- [x] A row with both pills lays out cleanly on mobile
 
 ## Scope
 
@@ -107,19 +107,21 @@ Ship the visitor-facing pills. Independently shippable once filters already hono
       Recorded: four `?book=` pills on dev; `demings-journey` has conversation only; Leader's Handbook →
       `/resources?book=leaders-handbook` (book select set; `13 resources of 13` — all catalog rows pair with it);
       `?book=win-win` → `2 resources of 13`; conversation pill still present on *Leadership Is Language*.
-- [ ] Commit and push to `main`: `[sc-632] Link chronology rows to filtered resources`. No `[skip ci]`.
-- [ ] That pipeline is green through Production. Spot-check
+- [x] Commit and push to `main`: `[sc-632] Link chronology rows to filtered resources`. No `[skip ci]`.
+      (`1253b6e`)
+- [x] That pipeline is green through Production. Spot-check
       `https://profound-book-club.org/#book-leaders-handbook` and the filtered Resources URL.
+      Pipeline: [Main success](https://github.com/4legssoftware/profound-book-club/actions/runs/46935142194).
+      Prod: four `See resources` pills; `demings-journey` conversation-only.
 
 ### Final
 
-- [ ] Segment 1's pipeline run is green. Dev was checked before the push; prod spot-check done.
-- [ ] Coverage: no new unit tests required (presence is catalog-driven markup; filter behavior already covered by
+- [x] Segment 1's pipeline run is green (`1253b6e`, Main success). Dev was checked before the push; prod spot-check
+      done.
+- [x] Coverage: no new unit tests required (presence is catalog-driven markup; filter behavior already covered by
       sc-631). Build/smoke still cover `/` and `/resources`. No CDK change.
-- [ ] Long files: `Chronology.astro` is already ~160 lines with co-located styles; prefer leaving styles in-file unless
-      the dual-pill CSS push it awkwardly past ~200 — then a tiny shared pill class in global CSS is optional, not
-      required.
-- [ ] Story-kickoff alignment: questions answered before coding; one shippable segment; Final assumes the push
+- [x] Long files: `Chronology.astro` is 170 lines with co-located styles — under ~200; left in-file.
+- [x] Story-kickoff alignment: questions answered before coding; one shippable segment; Final assumes the push
       already happened.
 
 ## Notes
