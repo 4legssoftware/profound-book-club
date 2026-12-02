@@ -92,9 +92,9 @@ Repo: `profound-book-club` only.
   Node's built-in test runner (`node:test` + `node:assert/strict`), matching the prototype, run via `tsx` (already a
   root dependency). Suggested script: `"test": "tsx --test src/**/*.test.ts"` (or an explicit path list if globbing
   is awkward on the runner).
-- Wire `pnpm test` into the root **lint** jobs in `.github/workflows/main.yml` and `pr.yml` (after `check` is fine) so
-  filter regressions fail Commit before deploy. Do not invent a new CI job name unless the lint job is already too
-  crowded — one extra step is enough.
+- Add a **separate parallel job** (e.g. `unit-test`) in `.github/workflows/main.yml` and `pr.yml` that runs
+  `pnpm test`. Do not fold it into the lint job. On `main.yml`, include it in the same gate set as lint/build/
+  `cdk-test` before deploy (and in the final success/failure aggregation).
 
 **External links / smoke:**
 
@@ -116,8 +116,9 @@ Repo: `profound-book-club` only.
 5. **Unknown filter values** — Decided: treat unknown `book` or `topic` as a filter that matches nothing; show the
    empty state with a clear control.
 6. **UI toolkit** — Decided: native search input and selects; no React/shadcn/icon pack for this page.
-7. **Test runner** — Decided: add root `pnpm test` with `node:test` via `tsx`, and run it in the existing lint
-   workflow jobs. Adapt filter test cases to the shipped catalog.
+7. **Test runner** — Decided: add root `pnpm test` with `node:test` via `tsx`. Run it in a **separate parallel CI
+   job** (not a step inside lint) on `main.yml` and `pr.yml`, gated with the other Commit checks. Adapt filter test
+   cases to the shipped catalog.
 
 ## Implementation Checklist
 
@@ -132,10 +133,12 @@ change yet).
       `leaders-handbook`, `Leadership & culture`, and a distinctive search string such as `abandon`).
 - [ ] Add root `"test"` script in `package.json` that runs those tests with `tsx` / `node:test`.
 - [ ] Run `pnpm test` and confirm the three filter cases pass.
-- [ ] Add a `pnpm test` step to the lint jobs in `.github/workflows/main.yml` and `.github/workflows/pr.yml`.
+- [ ] Add a parallel `unit-test` job (name flexible) to `.github/workflows/main.yml` and `.github/workflows/pr.yml`
+      that runs `pnpm test`. Wire it into `main.yml` deploy `needs` and the final status aggregation alongside lint,
+      build, and `cdk-test`.
 - [ ] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, and `pnpm test`.
 - [ ] Commit and push to `main`: `[sc-631] Add unit tests for resource filters`. No `[skip ci]`.
-- [ ] That pipeline is green (lint job runs `pnpm test`) before Segment 2.
+- [ ] That pipeline is green (`unit-test` job passes) before Segment 2.
 
 ### Segment 2 — Filter UI, URL sync, related-book links, empty state (`profound-book-club`)
 
