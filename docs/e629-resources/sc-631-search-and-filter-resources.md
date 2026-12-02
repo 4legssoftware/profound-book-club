@@ -127,16 +127,16 @@ Repo: `profound-book-club` only.
 Verification-first: lock filter behavior before the UI depends on URL params. Independently shippable (no visitor UI
 change yet).
 
-- [ ] Questions 1–7 are decided in this doc.
-- [ ] Add `src/content/resources.test.ts` covering at least: book filter, topic filter, and book + topic + `q`
+- [x] Questions 1–7 are decided in this doc.
+- [x] Add `src/content/resources.test.ts` covering at least: book filter, topic filter, and book + topic + `q`
       combined (mirror the prototype's three filter cases; use titles/ids that exist in the current catalog, e.g.
       `leaders-handbook`, `Leadership & culture`, and a distinctive search string such as `abandon`).
-- [ ] Add root `"test"` script in `package.json` that runs those tests with `tsx` / `node:test`.
-- [ ] Run `pnpm test` and confirm the three filter cases pass.
-- [ ] Add a parallel `unit-test` job (name flexible) to `.github/workflows/main.yml` and `.github/workflows/pr.yml`
+- [x] Add root `"test"` script in `package.json` that runs those tests with `tsx` / `node:test`.
+- [x] Run `pnpm test` and confirm the three filter cases pass.
+- [x] Add a parallel `unit-test` job (name flexible) to `.github/workflows/main.yml` and `.github/workflows/pr.yml`
       that runs `pnpm test`. Wire it into `main.yml` deploy `needs` and the final status aggregation alongside lint,
       build, and `cdk-test`.
-- [ ] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, and `pnpm test`.
+- [x] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, and `pnpm test`.
 - [ ] Commit and push to `main`: `[sc-631] Add unit tests for resource filters`. No `[skip ci]`.
 - [ ] That pipeline is green (`unit-test` job passes) before Segment 2.
 

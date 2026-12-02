@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test": "tsx --test src/content/resources.test.ts",
     "smoke-test": "tsx scripts/smoke-test.ts",
     "check-external-links": "tsx scripts/check-external-links.ts",
     "check-action-versions": "tsx scripts/check-action-versions.ts"

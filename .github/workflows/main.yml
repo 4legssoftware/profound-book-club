@@ -101,10 +101,32 @@ jobs:
         working-directory: infrastructure
         run: pnpm run test
 
+  unit-test:
+    name: Unit Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 #v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 #v7.1.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run unit tests
+        run: pnpm test
+
   deploy-infrastructure-stage:
     name: Deploy Infrastructure (Stage)
     runs-on: ubuntu-latest
-    needs: [lint, build, cdk-test]
+    needs: [lint, build, cdk-test, unit-test]
     outputs:
       website_url: ${{ steps.deploy.outputs.website_url }}
       bucket_name: ${{ steps.deploy.outputs.bucket_name }}
@@ -170,7 +192,7 @@ jobs:
   deploy-application-stage:
     name: Deploy Application (Stage)
     runs-on: ubuntu-latest
-    needs: [lint, build, deploy-infrastructure-stage]
+    needs: [lint, build, unit-test, deploy-infrastructure-stage]
     outputs:
       invalidation_id: ${{ steps.invalidation.outputs.invalidation_id }}
     steps:
@@ -516,6 +538,7 @@ jobs:
         lint,
         build,
         cdk-test,
+        unit-test,
         deploy-infrastructure-stage,
         deploy-application-stage,
         smoke-tests-stage,
@@ -532,6 +555,7 @@ jobs:
           LINT_RESULT="${{ needs.lint.result }}"
           BUILD_RESULT="${{ needs.build.result }}"
           CDK_TEST_RESULT="${{ needs.cdk-test.result }}"
+          UNIT_TEST_RESULT="${{ needs.unit-test.result }}"
           INFRA_STAGE_RESULT="${{ needs.deploy-infrastructure-stage.result }}"
           APP_STAGE_RESULT="${{ needs.deploy-application-stage.result }}"
           SMOKE_STAGE_RESULT="${{ needs.smoke-tests-stage.result }}"
@@ -544,6 +568,7 @@ jobs:
           [ "$LINT_RESULT" != "success" ] && FAILED_JOBS="${FAILED_JOBS}lint, "
           [ "$BUILD_RESULT" != "success" ] && FAILED_JOBS="${FAILED_JOBS}build, "
           [ "$CDK_TEST_RESULT" != "success" ] && FAILED_JOBS="${FAILED_JOBS}cdk-test, "
+          [ "$UNIT_TEST_RESULT" != "success" ] && FAILED_JOBS="${FAILED_JOBS}unit-test, "
           [ "$INFRA_STAGE_RESULT" != "success" ] && FAILED_JOBS="${FAILED_JOBS}deploy-infrastructure-stage, "
           [ "$APP_STAGE_RESULT" != "success" ] && FAILED_JOBS="${FAILED_JOBS}deploy-application-stage, "
           [ "$SMOKE_STAGE_RESULT" != "success" ] && FAILED_JOBS="${FAILED_JOBS}smoke-tests-stage, "
