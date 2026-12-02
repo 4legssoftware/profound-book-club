@@ -6,12 +6,16 @@ import {
   attributionUrl,
   permittedFiles,
   resourceBooks,
+  resourceBooksWithResources,
   resourceSources,
+  resourceTopics,
   resources,
 } from '../content/resources';
 import '../styles/resources.css';
 
 const listed = [...resources].sort((a, b) => a.title.localeCompare(b.title));
+const totalCount = listed.length;
+const countLabel = totalCount === 1 ? 'resource' : 'resources';
 
 function bookTitle(id: string) {
   return resourceBooks.find((book) => book.id === id)?.title ?? id;
@@ -49,12 +53,55 @@ function bookTitle(id: string) {
         </p>
       </div>
 
+      <div class="resource-filters" role="search" aria-label="Browse resources">
+        <div class="resource-filter">
+          <label for="resource-search">Search</label>
+          <input
+            id="resource-search"
+            class="resource-search-input"
+            type="search"
+            placeholder="Search resources…"
+            autocomplete="off"
+          />
+        </div>
+        <div class="resource-filter">
+          <label for="resource-book">Book</label>
+          <select id="resource-book" class="resource-select">
+            <option value="">All books</option>
+            {resourceBooksWithResources.map((book) => (
+              <option value={book.id}>{book.title}</option>
+            ))}
+          </select>
+        </div>
+        <div class="resource-filter">
+          <label for="resource-topic">Topic</label>
+          <select id="resource-topic" class="resource-select">
+            <option value="">All topics</option>
+            {resourceTopics.map((topic) => (
+              <option value={topic}>{topic}</option>
+            ))}
+          </select>
+        </div>
+        <button
+          type="button"
+          class="resource-reset"
+          aria-label="Clear filters"
+          title="Clear filters"
+          disabled
+        >
+          Clear
+        </button>
+      </div>
+      <div class="resources-count" role="status" aria-live="polite">
+        {totalCount} {countLabel}
+      </div>
+
       <div class="resource-list">
         {listed.map((resource) => {
           const files = permittedFiles(resource);
           const creditHref = resource.attributionUrl ?? attributionUrl;
           return (
-            <article class="resource-row">
+            <article class="resource-row" data-resource-id={resource.id}>
               <div class="resource-body">
                 <p class="resource-topic-label">{resource.topics.join(' · ')}</p>
                 <h2>{resource.title}</h2>
@@ -78,7 +125,13 @@ function bookTitle(id: string) {
                 <div class="resource-related">
                   <span>Related books</span>
                   {resource.bookIds.map((id) => (
-                    <span class="resource-related-book">{bookTitle(id)}</span>
+                    <a
+                      class="resource-related-book"
+                      href={`/resources?book=${id}`}
+                      data-book-id={id}
+                    >
+                      {bookTitle(id)}
+                    </a>
                   ))}
                 </div>
               </div>
@@ -101,6 +154,12 @@ function bookTitle(id: string) {
             </article>
           );
         })}
+        <div class="resources-empty" hidden>
+          <h2>No matching resources</h2>
+          <button type="button" class="resources-empty-clear" data-clear-filters>
+            Clear filters
+          </button>
+        </div>
       </div>
 
       <div class="resources-back">
@@ -112,3 +171,7 @@ function bookTitle(id: string) {
   </main>
   <Footer />
 </BaseLayout>
+
+<script>
+  import '../scripts/resource-filters';
+</script>

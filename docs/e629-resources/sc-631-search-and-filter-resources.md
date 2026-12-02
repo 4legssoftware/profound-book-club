@@ -144,20 +144,21 @@ change yet).
 
 Ship the visitor-facing filters. SSR still emits the full list; the script applies filters when JavaScript runs.
 
-- [ ] On `resources.astro`, add the filter bar (`role="search"`): search input, book `<select>` (books with resources
+- [x] On `resources.astro`, add the filter bar (`role="search"`): search input, book `<select>` (books with resources
       + "All books"), topic `<select>` (`resourceTopics` + "All topics"), and a reset control.
-- [ ] Add live result count and empty state (`No matching resources` + clear), matching questions 1–5.
-- [ ] Wire a client script: read/write `book` / `topic` / `q` in the URL; apply filters; update count and empty state;
+- [x] Add live result count and empty state (`No matching resources` + clear), matching questions 1–5.
+- [x] Wire a client script: read/write `book` / `topic` / `q` in the URL; apply filters; update count and empty state;
       reset clears all. Prefer shared `filterResources` over a second implementation.
-- [ ] Change related-book plain text into controls/links that set the book filter (question 4) without a full
+- [x] Change related-book plain text into controls/links that set the book filter (question 4) without a full
       navigation that loses progressive enhancement awkwardly — same-page URL update is enough.
-- [ ] Styles in `src/styles/resources.css` for filters, count, and empty state (prototype layout as reference);
+- [x] Styles in `src/styles/resources.css` for filters, count, and empty state (prototype layout as reference);
       keep mobile layout readable.
-- [ ] Confirm with JavaScript disabled (browser setting or curl of HTML) that every resource row is still in the
-      document.
-- [ ] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm test`, and `pnpm run build`. Run
+- [x] Confirm with JavaScript disabled (browser setting or curl of HTML) that every resource row is still in the
+      document. **Verify:** `rg -o 'data-resource-id="[^"]+"' dist/resources/index.html | wc -l` → `13` (all catalog
+      rows present in static HTML).
+- [x] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm test`, and `pnpm run build`. Run
       `pnpm run check-external-links` if any new absolute visitor URL appeared (expect none).
-- [ ] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`). Spot-check
+- [x] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`). Spot-check
       `https://dev.profound-book-club.org/resources`: filters, count, reset, related-book click, empty state, and
       deep links such as `/resources?book=leaders-handbook` and a combined `book` + `topic` + `q` URL. Confirm before
       commit.

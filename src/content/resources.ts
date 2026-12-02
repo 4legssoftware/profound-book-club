@@ -183,6 +183,10 @@ export const resources: Resource[] = [...sergentResources, ...otherResources];
 
 export const resourceTopics = [...new Set(resources.flatMap((resource) => resource.topics))].sort();
 
+export const resourceBooksWithResources = resourceBooks.filter((book) =>
+  resources.some((resource) => resource.bookIds.includes(book.id)),
+);
+
 export function permittedFiles(resource: Resource) {
   const hostedPdf = `/resource-files/${resource.id}.pdf`;
   return resource.files.filter(
