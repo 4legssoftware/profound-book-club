@@ -69,8 +69,9 @@ full list still shows.
 
 ### 3. Link chronology entries to their resources [sc-632]
 
-Chronology rows with at least one resource show `See resources`, linking to `/resources?book={id}`. It sits next to
-the existing `See conversation` pill and must still lay out cleanly on mobile when a row has both.
+See [sc-632](sc-632-link-chronology-to-resources.md). Chronology rows with at least one resource show `See resources`,
+linking to `/resources?book={id}`. It sits next to the existing `See conversation` pill and must still lay out cleanly
+on mobile when a row has both.
 
 ### 4. Host the resource PDFs and link them from the Resources page [sc-633]
 
