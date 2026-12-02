@@ -87,15 +87,15 @@ Repo: `profound-book-club` only.
 Ship the visitor-facing pills. Independently shippable once filters already honor `?book=`.
 
 - [x] Questions 1–4 are decided in this doc.
-- [ ] In `Chronology.astro`, import the catalog (or a tiny helper) and, for each book with at least one resource,
+- [x] In `Chronology.astro`, import the catalog (or a tiny helper) and, for each book with at least one resource,
       render a `See resources` link to `/resources?book={book.id}` using the same pill classes as the conversation
       link. Rows with no resources get no resources pill.
-- [ ] Layout: stacked siblings in `.chron-body` (question 1). No horizontal wrap group.
-- [ ] Update `docs/content-conventions.md` for `See resources` (question 4).
-- [ ] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm test`, and `pnpm run build`. Run
+- [x] Layout: stacked siblings in `.chron-body` (question 1). No horizontal wrap group.
+- [x] Update `docs/content-conventions.md` for `See resources` (question 4).
+- [x] `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm test`, and `pnpm run build`. Run
       `pnpm run check-external-links` if any new absolute visitor URL appeared (expect none).
-- [ ] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`).
-- [ ] **Verify (dev):**
+- [x] Deploy content to dev (`source scripts/pro-dev.sh`, then `./scripts/deploy-content-dev.sh`).
+- [x] **Verify (dev):**
       1. Open `https://dev.profound-book-club.org/#chronology` (or `/#book-leaders-handbook`). Confirm
          `leaders-handbook`, `new-economics`, `win-win`, and `out-of-the-crisis` each show a `See resources` pill, and
          a book with no catalog pairing (e.g. `demings-journey`) does not.
@@ -104,6 +104,9 @@ Ship the visitor-facing pills. Independently shippable once filters already hono
          (count shows filtered `N resources of M`).
       3. Confirm a conversation pill still works (e.g. *Leadership Is Language* → `/conversations`).
       4. Dual-pill mobile: skipped per question 3 (column stack accepted without a forced dual-row probe).
+      Recorded: four `?book=` pills on dev; `demings-journey` has conversation only; Leader's Handbook →
+      `/resources?book=leaders-handbook` (book select set; `13 resources of 13` — all catalog rows pair with it);
+      `?book=win-win` → `2 resources of 13`; conversation pill still present on *Leadership Is Language*.
 - [ ] Commit and push to `main`: `[sc-632] Link chronology rows to filtered resources`. No `[skip ci]`.
 - [ ] That pipeline is green through Production. Spot-check
       `https://profound-book-club.org/#book-leaders-handbook` and the filtered Resources URL.

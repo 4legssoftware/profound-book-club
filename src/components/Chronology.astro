@@ -1,9 +1,12 @@
 ---
 import { chronology, chronologyIntro, formatChronMeta } from '../content/chronology';
 import { conversations } from '../content/conversations';
+import { resources } from '../content/resources';
 
 const relatedCount = (id: string) =>
   conversations.filter((conversation) => conversation.relatedBookId === id).length;
+
+const hasResources = (id: string) => resources.some((resource) => resource.bookIds.includes(id));
 ---
 
 <section id="chronology">
@@ -17,6 +20,7 @@ const relatedCount = (id: string) =>
   <ol class="chronology-list">
     {chronology.map((book) => {
       const count = relatedCount(book.id);
+      const showResources = hasResources(book.id);
       return (
         <li class="chronology-item" id={`book-${book.id}`}>
           <span class="chron-num">{book.date}</span>
@@ -30,6 +34,11 @@ const relatedCount = (id: string) =>
                 <span class="chron-conversations-label">
                   {count === 1 ? 'See conversation' : `See ${count} conversations`}
                 </span>
+              </a>
+            )}
+            {showResources && (
+              <a class="chron-conversations" href={`/resources?book=${book.id}`}>
+                <span class="chron-conversations-label">See resources</span>
               </a>
             )}
           </div>

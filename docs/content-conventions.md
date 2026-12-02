@@ -33,7 +33,8 @@ Reviews live in `conversations.ts`, newest first. Dates are `YYYY.MM.DD` so a st
 A Test & Analysis post is author Mike Harris, source Test & Analysis, platform Blog. A 4 Legs Software post is
 author Rob Park, source 4 Legs Software, platform Blog. `relatedBookId` is a chronology
 `id`. The card’s **Re:** line uses that id. A chronology row with a review shows **See conversation** (or **See N
-conversations**) and that pill opens `/conversations`, the full list.
+conversations**) and that pill opens `/conversations`, the full list. A chronology row with at least one catalog
+resource in `resources.ts` shows **See resources**, linking to `/resources?book={id}`.
 
 The card shows `excerpt` as a pull-quote. `quote` is stored and is not rendered. Only the Scherkenbach review has an
 excerpt.
