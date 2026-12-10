@@ -7,3 +7,9 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - constructs@10.8.1
+
+overrides:
+  # Jest still requests glob 10 and 13. Those lines have no patched release.
+  cross-spawn: 7.1.2
+  glob: 14.0.9
+  minimatch: 11.0.12
