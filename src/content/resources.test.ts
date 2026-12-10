@@ -1,6 +1,6 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { filterResources, resources } from './resources';
+import { filterResources, permittedFiles, resources } from './resources';
 
 describe('resource library', () => {
   test("book browsing returns the Leader's Handbook pairing", () => {
@@ -36,6 +36,24 @@ describe('resource library', () => {
         q: 'abandon',
       }).map((resource) => resource.title),
       ['Abandon Performance Appraisals'],
+    );
+  });
+
+  test("the Leader's Handbook review is a permitted article for that book", () => {
+    const review = resources.find((resource) => resource.id === 'leaders-handbook-review');
+    assert.ok(review);
+    assert.equal(review.bookIds.includes('leaders-handbook'), true);
+    assert.equal(
+      filterResources(resources, { book: 'leaders-handbook' }).some(
+        (resource) => resource.id === 'leaders-handbook-review',
+      ),
+      true,
+    );
+    assert.deepEqual(
+      permittedFiles(review).map((file) => file.url),
+      [
+        'https://testandanalysis.home.blog/2026/12/08/a-workbook-for-leaders-in-test-and-quality-a-review-of-the-leaders-handbook-by-peter-r-scholtes/',
+      ],
     );
   });
 });

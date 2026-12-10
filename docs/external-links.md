@@ -9,9 +9,10 @@ The check is a small TypeScript script plus one pipeline job. A plain GET is eno
 
 ## Visitor links
 
-Seventeen links. Home renders the three newest reviews, the three Of Interest cards, and the current-book PDF.
-`/conversations` renders all eleven reviews. `/resources` credits The Sergent Results Group and SPC Press, and links
-the Germ Theory PDF when permitted. No other external visitor link appears in the built HTML.
+Eighteen links. Home renders the three newest reviews, the three Of Interest cards, the current-book PDF, and the
+Leader's Handbook review when that book is current. `/conversations` renders all eleven reviews. `/resources` credits
+The Sergent Results Group and SPC Press, and links the Germ Theory PDF and the Leader's Handbook review when
+permitted. No other external visitor link appears in the built HTML.
 
 ### Reviews
 
@@ -21,14 +22,14 @@ means the live title still matches that label.
 | Page | Label |
 | ---- | ----- |
 | `/`, `/conversations` | Leadership Is Language |
-| `/`, `/conversations` | Help to move from test execution to decision-making – A Review of Leadership is Language by L. David Marquet |
-| `/`, `/conversations` | Creative teamwork for quality – A Review of “Sidewinder – Creative Missile Development at China Lake” by Ron Westrum |
+| `/`, `/conversations` | Better Communication for Testers: Lessons from a Submarine |
+| `/`, `/conversations` | What the Sidewinder Missile Teaches About Leading Teams |
 | `/conversations` | How to get the most from the constraint on your (testing) process – A review of The Phoenix Project by Gene Kim, Kevin Behr, and George Spafford |
 | `/conversations` | Quality Comes First — a review of Deming's Road to Continual Improvement by William W. Scherkenbach |
-| `/conversations` | We Can Learn So Much From How AI Got Here — a review of Rebels of Reason by John Willis with Derek Lewis |
+| `/conversations` | Rebels of Reason Review: How AI Got Here and Why It Matters |
 | `/conversations` | A Great Resource for Leaders in Test and Quality — a review of Learning to Lead, Leading to Learn by Katie Anderson |
 | `/conversations` | Think Slowly When You Are Testing — and Think Slowly When You Are Automating |
-| `/conversations` | Get Insights from The World of W. Edwards Deming by Cecelia S. Kilian |
+| `/conversations` | Deming's 1950 Japan Lectures: Notes from Kilian's Book |
 | `/conversations` | A Review of Understanding Variation — The Key to Managing Chaos by Donald J. Wheeler |
 | `/conversations` | A Review of Deming's Journey to Profound Knowledge by John Willis with Derek Lewis |
 
@@ -82,6 +83,14 @@ row attribution on `/resources`. SPC Press is also the Germ Theory "PDF hosted b
 
 - SPC Press & Dr. Donald J. Wheeler  
   https://www.spcpress.com/
+
+| Page | Label |
+| ---- | ----- |
+| `/` | A workbook for leaders in test and quality – A review of The Leader's Handbook by Peter R. Scholtes |
+| `/resources` | Open Article · A workbook for leaders in test and quality – A review of The Leader's Handbook by Peter R. Scholtes |
+
+- A workbook for leaders in test and quality  
+  https://testandanalysis.home.blog/2026/12/08/a-workbook-for-leaders-in-test-and-quality-a-review-of-the-leaders-handbook-by-peter-r-scholtes/
 
 ### Current book
 

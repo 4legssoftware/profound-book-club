@@ -25,8 +25,7 @@ export const conversations: Conversation[] = [
     relatedBookId: 'leadership-is-language',
   },
   {
-    title:
-      'Help to move from test execution to decision-making – A Review of Leadership is Language by L. David Marquet',
+    title: 'Better Communication for Testers: Lessons from a Submarine',
     author: 'Mike Harris',
     date: '2026.10.06',
     platform: 'Blog',
@@ -37,8 +36,7 @@ export const conversations: Conversation[] = [
     relatedBookId: 'leadership-is-language',
   },
   {
-    title:
-      'Creative teamwork for quality – A Review of “Sidewinder – Creative Missile Development at China Lake” by Ron Westrum',
+    title: 'What the Sidewinder Missile Teaches About Leading Teams',
     author: 'Mike Harris',
     date: '2026.09.15',
     platform: 'Blog',
@@ -75,8 +73,7 @@ export const conversations: Conversation[] = [
     relatedBookId: 'demings-road',
   },
   {
-    title:
-      'We Can Learn So Much From How AI Got Here — a review of Rebels of Reason by John Willis with Derek Lewis',
+    title: 'Rebels of Reason Review: How AI Got Here and Why It Matters',
     author: 'Mike Harris',
     date: '2025.06.10',
     platform: 'Blog',
@@ -110,7 +107,7 @@ export const conversations: Conversation[] = [
     relatedBookId: 'wiring-winning-org',
   },
   {
-    title: 'Get Insights from The World of W. Edwards Deming by Cecelia S. Kilian',
+    title: "Deming's 1950 Japan Lectures: Notes from Kilian's Book",
     author: 'Mike Harris',
     date: '2024.02.20',
     platform: 'Blog',

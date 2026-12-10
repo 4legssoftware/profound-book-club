@@ -6,7 +6,7 @@ export const resourceSources = [
 ];
 
 export type ResourceFile = {
-  format: 'PDF' | 'PowerPoint';
+  format: 'PDF' | 'PowerPoint' | 'Article';
   url: string;
   permitted: boolean;
 };
@@ -177,6 +177,25 @@ const otherResources: Resource[] = [
       },
     ],
   },
+  {
+    id: 'leaders-handbook-review',
+    title:
+      "A workbook for leaders in test and quality – A review of The Leader's Handbook by Peter R. Scholtes",
+    attribution: 'Mike Harris · Test & Analysis',
+    attributionUrl:
+      'https://testandanalysis.home.blog/2026/12/08/a-workbook-for-leaders-in-test-and-quality-a-review-of-the-leaders-handbook-by-peter-r-scholtes/',
+    description:
+      "Mike Harris reviews The Leader's Handbook as a workbook for test managers and test leads, covering systems thinking, customer-in leadership, and why performance appraisal is judgment rather than feedback.",
+    bookIds: ['leaders-handbook'],
+    topics: ['Leadership & culture'],
+    files: [
+      {
+        format: 'Article',
+        url: 'https://testandanalysis.home.blog/2026/12/08/a-workbook-for-leaders-in-test-and-quality-a-review-of-the-leaders-handbook-by-peter-r-scholtes/',
+        permitted: true,
+      },
+    ],
+  },
 ];
 
 export const resources: Resource[] = [...sergentResources, ...otherResources];
@@ -189,12 +208,15 @@ export const resourceBooksWithResources = resourceBooks.filter((book) =>
 
 export function permittedFiles(resource: Resource) {
   const hostedPdf = `/resource-files/${resource.id}.pdf`;
-  return resource.files.filter(
-    (file) =>
-      file.permitted &&
-      file.format === 'PDF' &&
-      (file.url === hostedPdf || /^https:\/\//.test(file.url)),
-  );
+  return resource.files.filter((file) => {
+    if (!file.permitted) {
+      return false;
+    }
+    if (file.format === 'PDF') {
+      return file.url === hostedPdf || /^https:\/\//.test(file.url);
+    }
+    return file.format === 'Article' && /^https:\/\//.test(file.url);
+  });
 }
 
 export function filterResources(
