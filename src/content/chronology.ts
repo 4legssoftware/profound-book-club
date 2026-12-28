@@ -155,6 +155,14 @@ export const chronology: PastBook[] = [
     author: 'Peter Scholtes',
     connection: 'direct',
     kind: 'Leadership',
+  },
+  {
+    id: 'signals-and-levers',
+    date: '2027.01',
+    title: 'Signals & Levers: Systems Thinking Tools to Unblock Software Delivery',
+    author: 'Elisabeth Hendrickson & Joel Tosi',
+    connection: 'adjacent',
+    kind: 'Systems',
     current: true,
   },
 ];

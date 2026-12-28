@@ -6,42 +6,34 @@ export type ScheduleItem = {
   url?: string;
 };
 
-const germTheoryOfManagementUrl = 'https://www.spcpress.com/ink/pdf/Germ-Theory-of-Management.pdf';
-
 export const currentBook = {
-  number: 'XVIII',
-  title: "The Leader's Handbook",
-  author: 'Peter Scholtes',
+  number: 'XIX',
+  title: 'Signals & Levers: Systems Thinking Tools to Unblock Software Delivery',
+  author: 'Elisabeth Hendrickson & Joel Tosi',
   status: 'Currently reading',
-  season: 'fall 2026',
+  season: 'winter 2027',
   abstract:
-    "Peter Scholtes' The Leader's Handbook is a practical guide to leadership as the work of improving systems—not " +
-    'managing people in isolation. It helps leaders understand systems, variation, learning, and human behavior, and ' +
-    'examine the management practices that either create pride in work or get in its way. Among its clearest ' +
-    'applications is its critique of performance appraisals and forced rankings: why they undermine trust and ' +
-    'cooperation, and how leaders can replace them with better feedback, development, and improvement practices.',
+    'Signals & Levers is a practical guide to distinguishing signal from noise, understanding variation, and ' +
+    'seeing the system behind recurring software-delivery problems. Through a fictional delivery storyline ' +
+    'reminiscent of The Phoenix Project, Hendrickson and Tosi make systems ideas concrete and recognizable. ' +
+    'Alongside the narrative, they draw on statistical process control, systems thinking, and economic theory ' +
+    'to help teams frame problems as testable hypotheses, reveal causal relationships, and choose interventions ' +
+    'that lead to lasting improvement rather than change theater.',
   positioning:
-    'Scholtes was a close colleague of Dr. W. Edwards Deming and shared the seminar platform with him from 1987 to 1993, ' +
-    "helping organizations learn Deming's management philosophy. The Leader's Handbook makes Deming's System of " +
-    'Profound Knowledge concrete: understanding systems and variation; building knowledge through prediction, data, ' +
-    'and learning rather than guesswork; and applying psychology by leading with respect rather than fear, blame, or ' +
-    'ranking. Where Deming identified the annual performance appraisal as one of the diseases of management, Scholtes ' +
-    'explains in plain language why appraisal-based management fails—and how leaders can redesign the conditions of ' +
-    'work so that cooperation, learning, and improvement become possible.',
+    "The book sits adjacent to Deming's System of Profound Knowledge: it treats variation as something to " +
+    'understand rather than chase, problems as properties of the system rather than of individuals, and ' +
+    'improvement as learning through prediction and evidence. Statistical process control and systems thinking ' +
+    'give readers tools to separate signal from noise and to avoid "solutions" that merely shift problems ' +
+    'elsewhere. For a club grounded in Profound Knowledge, it is a fitting next step—bringing those ideas into ' +
+    'the day-to-day work of unblocking software delivery.',
   schedule: [
-    { week: 'Week 1', date: 'Oct 16', chapters: 'Chapters 1–2' },
-    { week: 'Week 2', date: 'Oct 23', chapters: 'Chapter 3' },
-    { week: 'Week 3', date: 'Oct 30', chapters: 'Chapter 4' },
-    { week: 'Week 4', date: 'Nov 6', chapters: 'Chapters 5–6' },
-    { week: 'Week 5', date: 'Nov 13', chapters: 'Chapters 7–8' },
-    { week: 'Week 6', date: 'Nov 20', chapters: 'Chapter 9' },
-    { week: '—', date: 'Nov 27', chapters: 'No meeting · U.S. holiday weekend', break: true },
-    { week: 'Week 7', date: 'Dec 4', chapters: 'Chapter 10' },
-    {
-      week: 'Week 8',
-      date: 'Dec 11',
-      chapters: 'Related reading · The Germ Theory of Management · Myron Tribus',
-      url: germTheoryOfManagementUrl,
-    },
+    { week: 'Week 1', date: 'Jan 8', chapters: 'Chapters 1–2' },
+    { week: 'Week 2', date: 'Jan 15', chapters: 'Chapters 3–4' },
+    { week: 'Week 3', date: 'Jan 22', chapters: 'Chapters 5–6' },
+    { week: 'Week 4', date: 'Jan 29', chapters: 'Chapters 7–8' },
+    { week: 'Week 5', date: 'Feb 5', chapters: 'Chapters 9–11 (end of Part 3)' },
+    { week: 'Week 6', date: 'Feb 12', chapters: 'Chapters 12–14 (end of Part 4)' },
+    { week: '—', date: 'Feb 19', chapters: 'No meeting · Holiday week', break: true },
+    { week: 'Week 7', date: 'Feb 26', chapters: 'Author Week' },
   ] satisfies ScheduleItem[],
 };
