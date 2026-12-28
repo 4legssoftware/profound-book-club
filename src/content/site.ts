@@ -9,7 +9,7 @@ export const site = {
   meetingPlace: 'remotely via Zoom',
   heroEyebrow: 'A Study in Profound Knowledge',
   heroStats: [
-    { num: '16', label: 'Volumes Read' },
+    { num: '18', label: 'Volumes Read' },
     { num: '∞', label: 'Conversations' },
     { num: '1', label: 'System of Profound Knowledge' },
   ],
