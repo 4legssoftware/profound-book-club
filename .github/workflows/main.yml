@@ -154,7 +154,7 @@ jobs:
         run: cd infrastructure && pnpm run build
 
       - name: Configure AWS credentials for Stage
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e #v6.3.2
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 #v6.3.3
         with:
           role-to-assume: arn:aws:iam::883353268059:role/gha-deploy-stage
           aws-region: us-east-2
@@ -218,7 +218,7 @@ jobs:
           path: dist/
 
       - name: Configure AWS credentials for Stage
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e #v6.3.2
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 #v6.3.3
         with:
           role-to-assume: arn:aws:iam::883353268059:role/gha-deploy-stage
           aws-region: us-east-2
@@ -304,7 +304,7 @@ jobs:
         run: cd infrastructure && pnpm run build
 
       - name: Configure AWS credentials for Prod
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e #v6.3.2
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 #v6.3.3
         with:
           role-to-assume: arn:aws:iam::727508844146:role/gha-deploy-prod
           aws-region: us-east-2
@@ -368,7 +368,7 @@ jobs:
           path: dist/
 
       - name: Configure AWS credentials for Prod
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e #v6.3.2
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 #v6.3.3
         with:
           role-to-assume: arn:aws:iam::727508844146:role/gha-deploy-prod
           aws-region: us-east-2
