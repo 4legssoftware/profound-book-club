@@ -1,7 +1,7 @@
 import { fetchPage } from './http.js';
 import type { Results } from './results.js';
 
-const HTML_PATHS = ['/', '/conversations', '/404.html'];
+const HTML_PATHS = ['/', '/conversations/', '/404.html'];
 const LOADER_PATH = '/analytics.js';
 const LOADER_SRC = 'src="/analytics.js"';
 const HOST_GUARD = "location.hostname !== 'profound-book-club.org'";
