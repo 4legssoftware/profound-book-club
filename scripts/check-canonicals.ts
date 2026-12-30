@@ -4,9 +4,10 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'fs';
 import { dirname, join, relative, resolve } from 'path';
 import { pathToFileURL, fileURLToPath } from 'url';
 
-const CANONICAL_ORIGIN = 'https://profound-book-club.org';
+export const CANONICAL_ORIGIN = 'https://profound-book-club.org';
 const CANONICAL_HREF_PATTERN =
   /<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']\s*\/?>|<link\s+href=["']([^"']+)["']\s+rel=["']canonical["']\s*\/?>/gi;
+const NOT_FOUND_HTML = '404.html';
 
 function repoRoot(): string {
   return join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -25,8 +26,12 @@ function htmlFiles(dir: string): string[] {
   return files;
 }
 
-function pageUrlFromHtmlPath(distDir: string, htmlPath: string): string {
-  const rel = relative(distDir, htmlPath).split('\\').join('/');
+function relativeHtmlPath(distDir: string, htmlPath: string): string {
+  return relative(distDir, htmlPath).split('\\').join('/');
+}
+
+export function pageUrlFromHtmlPath(distDir: string, htmlPath: string): string {
+  const rel = relativeHtmlPath(distDir, htmlPath);
   if (rel === 'index.html') {
     return `${CANONICAL_ORIGIN}/`;
   }
@@ -39,7 +44,7 @@ function pageUrlFromHtmlPath(distDir: string, htmlPath: string): string {
   throw new Error(`Unexpected HTML path: ${rel}`);
 }
 
-function extractCanonicalHrefs(html: string): string[] {
+export function extractCanonicalHrefs(html: string): string[] {
   const hrefs: string[] = [];
   for (const match of html.matchAll(CANONICAL_HREF_PATTERN)) {
     const href = match[1] ?? match[2];
@@ -55,61 +60,105 @@ function sitemapLocs(sitemapPath: string): string[] {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 }
 
-export function checkCanonicals(distDir: string): string[] {
-  const failures: string[] = [];
-  const sitemapPath = join(distDir, 'sitemap-0.xml');
+export function isProdOrigin(href: string): boolean {
+  return href.startsWith(`${CANONICAL_ORIGIN}/`);
+}
 
+export function hasTrailingSlash(href: string): boolean {
+  return href.endsWith('/');
+}
+
+export function isNotFoundPage(rel: string): boolean {
+  return rel === NOT_FOUND_HTML;
+}
+
+function setupFailures(distDir: string, sitemapPath: string): string[] {
   if (!existsSync(distDir)) {
     return [`No build output at ${distDir}. Build the site first: pnpm run build`];
   }
   if (!existsSync(sitemapPath)) {
     return [`Missing ${sitemapPath}`];
   }
+  return [];
+}
 
-  const expectedFromSitemap = new Set(sitemapLocs(sitemapPath));
-  if (expectedFromSitemap.size === 0) {
-    failures.push(`${sitemapPath} has no <loc> entries`);
+export function checkPageCanonicals(
+  distDir: string,
+  htmlPath: string,
+  expectedFromSitemap: Set<string>,
+): { failures: string[]; listedCanonical: string | null } {
+  const rel = relativeHtmlPath(distDir, htmlPath);
+  const html = readFileSync(htmlPath, 'utf8');
+  const hrefs = extractCanonicalHrefs(html);
+  const expectedUrl = pageUrlFromHtmlPath(distDir, htmlPath);
+
+  if (hrefs.length !== 1) {
+    return {
+      failures: [`${rel}: expected exactly one rel=canonical, found ${hrefs.length}`],
+      listedCanonical: null,
+    };
   }
 
-  const pages = htmlFiles(distDir);
-  const pageCanonicals = new Set<string>();
+  const href = hrefs[0];
+  const failures: string[] = [];
 
-  for (const htmlPath of pages) {
-    const rel = relative(distDir, htmlPath).split('\\').join('/');
-    const html = readFileSync(htmlPath, 'utf8');
-    const hrefs = extractCanonicalHrefs(html);
-    const expectedUrl = pageUrlFromHtmlPath(distDir, htmlPath);
-
-    if (hrefs.length !== 1) {
-      failures.push(`${rel}: expected exactly one rel=canonical, found ${hrefs.length}`);
-      continue;
-    }
-
-    const href = hrefs[0];
-    if (!href.startsWith(`${CANONICAL_ORIGIN}/`)) {
-      failures.push(`${rel}: canonical must use ${CANONICAL_ORIGIN}/, got ${href}`);
-    }
-    if (!href.endsWith('/')) {
-      failures.push(`${rel}: canonical must use trailing-slash form, got ${href}`);
-    }
-    if (href !== expectedUrl) {
-      failures.push(`${rel}: canonical ${href} does not match page URL ${expectedUrl}`);
-    }
-
-    if (rel !== '404.html') {
-      pageCanonicals.add(href);
-      if (!expectedFromSitemap.has(href)) {
-        failures.push(`${rel}: canonical ${href} is not listed in sitemap-0.xml`);
-      }
-    }
+  if (!isProdOrigin(href)) {
+    failures.push(`${rel}: canonical must use ${CANONICAL_ORIGIN}/, got ${href}`);
+  }
+  if (!hasTrailingSlash(href)) {
+    failures.push(`${rel}: canonical must use trailing-slash form, got ${href}`);
+  }
+  if (href !== expectedUrl) {
+    failures.push(`${rel}: canonical ${href} does not match page URL ${expectedUrl}`);
   }
 
+  if (isNotFoundPage(rel)) {
+    return { failures, listedCanonical: null };
+  }
+
+  if (!expectedFromSitemap.has(href)) {
+    failures.push(`${rel}: canonical ${href} is not listed in sitemap-0.xml`);
+  }
+
+  return { failures, listedCanonical: href };
+}
+
+export function sitemapLocsWithoutCanonical(
+  expectedFromSitemap: Set<string>,
+  pageCanonicals: Set<string>,
+): string[] {
+  const failures: string[] = [];
   for (const loc of expectedFromSitemap) {
     if (!pageCanonicals.has(loc)) {
       failures.push(`sitemap loc ${loc} has no matching built page canonical`);
     }
   }
+  return failures;
+}
 
+export function checkCanonicals(distDir: string): string[] {
+  const sitemapPath = join(distDir, 'sitemap-0.xml');
+  const missing = setupFailures(distDir, sitemapPath);
+  if (missing.length > 0) {
+    return missing;
+  }
+
+  const expectedFromSitemap = new Set(sitemapLocs(sitemapPath));
+  const failures: string[] = [];
+  if (expectedFromSitemap.size === 0) {
+    failures.push(`${sitemapPath} has no <loc> entries`);
+  }
+
+  const pageCanonicals = new Set<string>();
+  for (const htmlPath of htmlFiles(distDir)) {
+    const page = checkPageCanonicals(distDir, htmlPath, expectedFromSitemap);
+    failures.push(...page.failures);
+    if (page.listedCanonical) {
+      pageCanonicals.add(page.listedCanonical);
+    }
+  }
+
+  failures.push(...sitemapLocsWithoutCanonical(expectedFromSitemap, pageCanonicals));
   return failures;
 }
 
