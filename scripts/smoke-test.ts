@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { checkAnalytics } from './smoke-test/check-analytics.js';
+import { checkCanonicalRedirects } from './smoke-test/check-canonical-redirects.js';
 import { checkIndexing } from './smoke-test/check-indexing.js';
 import { checkPages } from './smoke-test/check-pages.js';
 import { checkRobotsAndSitemap } from './smoke-test/check-sitemap.js';
@@ -19,6 +20,7 @@ async function main(): Promise<void> {
   await checkRobotsAndSitemap(url, results);
   await checkIndexing(url, environment, results);
   await checkWwwRedirect(fqdnRoot, results);
+  await checkCanonicalRedirects(url, results);
 
   process.exit(results.report() ? 0 : 1);
 }

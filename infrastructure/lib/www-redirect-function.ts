@@ -22,13 +22,52 @@ function handler(event) {
       }
     };
   }
+
+  var uri = request.uri;
+  var query = '';
+  var qsKeys = Object.keys(request.querystring);
+  if (qsKeys.length > 0) {
+    var parts = [];
+    for (var i = 0; i < qsKeys.length; i++) {
+      var key = qsKeys[i];
+      var entry = request.querystring[key];
+      if (entry.multiValue) {
+        for (var j = 0; j < entry.multiValue.length; j++) {
+          parts.push(key + '=' + entry.multiValue[j].value);
+        }
+      } else {
+        parts.push(key + '=' + entry.value);
+      }
+    }
+    query = '?' + parts.join('&');
+  }
+
+  // /index.html and /dir/index.html duplicate the directory URL.
+  if (uri === '/index.html' || (uri.length > 11 && uri.substring(uri.length - 11) === '/index.html')) {
+    var indexTarget = uri === '/index.html' ? '/' : uri.substring(0, uri.length - 'index.html'.length);
+    return {
+      statusCode: 301,
+      statusDescription: 'Moved Permanently',
+      headers: {
+        location: { value: 'https://' + host + indexTarget + query }
+      }
+    };
+  }
+
+  // Extensionless paths without a trailing slash duplicate the slash form.
+  if (uri.indexOf('.') === -1 && uri.charAt(uri.length - 1) !== '/') {
+    return {
+      statusCode: 301,
+      statusDescription: 'Moved Permanently',
+      headers: {
+        location: { value: 'https://' + host + uri + '/' + query }
+      }
+    };
+  }
+
   // Astro writes each route to a directory index. S3 has no directory index
   // except the distribution's default root object.
-  var uri = request.uri;
   if (uri.indexOf('.') === -1) {
-    if (uri.charAt(uri.length - 1) !== '/') {
-      uri += '/';
-    }
     request.uri = uri + 'index.html';
   }
   return request;
