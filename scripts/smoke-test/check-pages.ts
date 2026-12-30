@@ -2,7 +2,7 @@ import { upcomingBook } from '../../src/content/upcomingBook.js';
 import { fetchPage, type FetchResult } from './http.js';
 import type { Results } from './results.js';
 
-const PAGES = ['/', '/conversations', '/resources'];
+const PAGES = ['/', '/conversations/', '/resources/'];
 
 const REQUIRED_SECTION_IDS = ['current', 'chronology', 'conversations', 'psa', 'contact'];
 
@@ -83,11 +83,11 @@ export async function checkPages(origin: URL, results: Results): Promise<void> {
       checkHomePageContent(fullUrl, body, results);
     }
 
-    if (path === '/conversations') {
+    if (path === '/conversations/') {
       checkConversationsPageContent(fullUrl, body, results);
     }
 
-    if (path === '/resources') {
+    if (path === '/resources/') {
       checkResourcesPageContent(fullUrl, body, results);
     }
   }
