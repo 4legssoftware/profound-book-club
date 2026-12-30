@@ -16,6 +16,8 @@ description: >-
    Do not skip verification steps (lint, astro check, site build, infrastructure build/synth, action checks).
 2. **Deploy to dev** — After package updates are complete and verified, read and carry out every step in
    [.cursor/commands/deploy-dev-book-club.md](../../commands/deploy-dev-book-club.md), including AWS profile,
-   infrastructure script, site build, S3 sync, and CloudFront invalidation.
+   infrastructure script, site build, S3 sync, CloudFront invalidation, and smoke tests against
+   `https://dev.profound-book-club.org` (`pnpm run smoke:dev`; `X-Robots-Tag: noindex` is expected on
+   dev).
 
 If either phase fails, stop and report the failure before continuing.

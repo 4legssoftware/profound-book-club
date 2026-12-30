@@ -15,6 +15,7 @@
     "format:check": "prettier --check .",
     "test": "tsx --test src/content/*.test.ts scripts/check-canonicals.test.ts",
     "smoke-test": "tsx scripts/smoke-test.ts",
+    "smoke:dev": "ENVIRONMENT=dev SITE_URL=https://dev.profound-book-club.org tsx scripts/smoke-test.ts",
     "check-canonicals": "tsx scripts/check-canonicals.ts",
     "check-external-links": "tsx scripts/check-external-links.ts",
     "check-action-versions": "tsx scripts/check-action-versions.ts"
