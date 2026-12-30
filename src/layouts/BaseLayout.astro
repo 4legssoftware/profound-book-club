@@ -10,6 +10,9 @@ interface Props {
 
 const { title = site.name, description = site.metaDescription } = Astro.props;
 
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalURL = new URL(pathname, Astro.site);
+
 const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -34,6 +37,7 @@ const bookJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="canonical" href={canonicalURL} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {/* preconnect counts as connect-src, which this CSP does not open for the font hosts */}
     <link
