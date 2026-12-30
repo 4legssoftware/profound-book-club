@@ -13,7 +13,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "tsx --test src/content/*.test.ts scripts/check-canonicals.test.ts scripts/check-internal-hrefs.test.ts",
+    "test": "tsx --test --test-concurrency=1 src/content/*.test.ts scripts/check-canonicals.test.ts scripts/check-internal-hrefs.test.ts",
     "smoke-test": "tsx scripts/smoke-test.ts",
     "smoke:dev": "ENVIRONMENT=dev SITE_URL=https://dev.profound-book-club.org tsx scripts/smoke-test.ts",
     "check-canonicals": "tsx scripts/check-canonicals.ts",

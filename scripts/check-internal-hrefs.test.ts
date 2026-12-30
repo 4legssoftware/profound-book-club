@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, describe, test } from 'node:test';
@@ -15,6 +14,7 @@ import {
   isRootRelativeHref,
   pathnameOf,
 } from './check-internal-hrefs.js';
+import { ensureDist } from './ensure-dist.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = join(root, 'dist');
@@ -117,15 +117,7 @@ describe('single-page internal href checks', () => {
 
 describe('built page internal hrefs', () => {
   test('every HTML page uses trailing-slash form for internal page hrefs', () => {
-    if (!existsSync(distDir)) {
-      const build = spawnSync('pnpm', ['run', 'build'], {
-        cwd: root,
-        encoding: 'utf8',
-        env: process.env,
-      });
-      assert.equal(build.status, 0, build.stderr || build.stdout);
-    }
-
+    ensureDist(root, distDir);
     const failures = checkInternalHrefs(distDir);
     assert.deepEqual(failures, []);
   });
