@@ -127,7 +127,7 @@ function bookTitle(id: string) {
                   {resource.bookIds.map((id) => (
                     <a
                       class="resource-related-book"
-                      href={`/resources?book=${id}`}
+                      href={`/resources/?book=${id}`}
                       data-book-id={id}
                     >
                       {bookTitle(id)}

@@ -30,14 +30,14 @@ const hasResources = (id: string) => resources.some((resource) => resource.bookI
               {book.author && <span class="by"> — {book.author}</span>}
             </h3>
             {count > 0 && (
-              <a class="chron-conversations" href="/conversations">
+              <a class="chron-conversations" href="/conversations/">
                 <span class="chron-conversations-label">
                   {count === 1 ? 'See conversation' : `See ${count} conversations`}
                 </span>
               </a>
             )}
             {showResources && (
-              <a class="chron-conversations" href={`/resources?book=${book.id}`}>
+              <a class="chron-conversations" href={`/resources/?book=${book.id}`}>
                 <span class="chron-conversations-label">See resources</span>
               </a>
             )}

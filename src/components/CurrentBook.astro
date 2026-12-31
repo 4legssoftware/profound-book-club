@@ -76,7 +76,7 @@ const bookResources = currentBookId ? filterResources(resources, { book: current
               const [file] = permittedFiles(resource);
               const href = file
                 ? file.url
-                : `/resources?book=${encodeURIComponent(currentBookId)}&q=${encodeURIComponent(resource.title)}`;
+                : `/resources/?book=${encodeURIComponent(currentBookId)}&q=${encodeURIComponent(resource.title)}`;
               return (
                 <li>
                   {file ? (
@@ -92,7 +92,7 @@ const bookResources = currentBookId ? filterResources(resources, { book: current
           </ul>
           <a
             class="current-resources-link"
-            href={`/resources?book=${encodeURIComponent(currentBookId)}`}
+            href={`/resources/?book=${encodeURIComponent(currentBookId)}`}
           >
             Browse resources →
           </a>
