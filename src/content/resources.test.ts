@@ -57,11 +57,8 @@ describe('resource library', () => {
     );
   });
 
-  test('Signals & Levers and Leader\'s Handbook both include Tribus-related resources', () => {
-    const expectedIds = [
-      'germ-theory-of-management',
-      'continuum-for-transformation-of-teams',
-    ];
+  test("Signals & Levers and Leader's Handbook both include Tribus-related resources", () => {
+    const expectedIds = ['germ-theory-of-management', 'continuum-for-transformation-of-teams'];
 
     for (const book of ['signals-and-levers', 'leaders-handbook'] as const) {
       const ids = filterResources(resources, { book }).map((resource) => resource.id);
