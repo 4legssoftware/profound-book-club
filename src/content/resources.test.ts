@@ -56,4 +56,28 @@ describe('resource library', () => {
       ],
     );
   });
+
+  test('Signals & Levers and Leader\'s Handbook both include Tribus-related resources', () => {
+    const expectedIds = [
+      'germ-theory-of-management',
+      'continuum-for-transformation-of-teams',
+    ];
+
+    for (const book of ['signals-and-levers', 'leaders-handbook'] as const) {
+      const ids = filterResources(resources, { book }).map((resource) => resource.id);
+      for (const id of expectedIds) {
+        assert.equal(ids.includes(id), true, `${id} should be related to ${book}`);
+      }
+    }
+
+    const continuum = resources.find(
+      (resource) => resource.id === 'continuum-for-transformation-of-teams',
+    );
+    assert.ok(continuum);
+    assert.equal(continuum.attribution, 'Dennis Sergent · The Sergent Results Group');
+    assert.deepEqual(
+      permittedFiles(continuum).map((file) => file.url),
+      ['/resource-files/continuum-for-transformation-of-teams.pdf'],
+    );
+  });
 });
