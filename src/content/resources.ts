@@ -187,7 +187,7 @@ const otherResources: Resource[] = [
     attribution: 'Dennis Sergent · The Sergent Results Group',
     description:
       "A one-page table that traces a group from committee to system-thinking design team across meeting style, the language of knowledge ('I don't care' → 'I don't know' → 'let's find out' → 'we have this evidence'), team preparation, decision making, response to coaching, learning, and diagnosis and state (disengaged → system thinkers). Adapted from Myron Tribus's The Germ Theory of Management and a table by Prof. Yoshikazu Tsuda.",
-    bookIds: ['signals-and-levers', 'leaders-handbook'],
+    bookIds: ['leaders-handbook'],
     topics: ['Leadership & culture'],
     files: [
       {

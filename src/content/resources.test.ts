@@ -57,21 +57,25 @@ describe('resource library', () => {
     );
   });
 
-  test("Signals & Levers and Leader's Handbook both include Tribus-related resources", () => {
-    const expectedIds = ['germ-theory-of-management', 'continuum-for-transformation-of-teams'];
+  test('Tribus-related resources filter by the expected books', () => {
+    const signalsIds = filterResources(resources, { book: 'signals-and-levers' }).map(
+      (resource) => resource.id,
+    );
+    assert.equal(signalsIds.includes('germ-theory-of-management'), true);
+    assert.equal(signalsIds.includes('continuum-for-transformation-of-teams'), false);
 
-    for (const book of ['signals-and-levers', 'leaders-handbook'] as const) {
-      const ids = filterResources(resources, { book }).map((resource) => resource.id);
-      for (const id of expectedIds) {
-        assert.equal(ids.includes(id), true, `${id} should be related to ${book}`);
-      }
-    }
+    const handbookIds = filterResources(resources, { book: 'leaders-handbook' }).map(
+      (resource) => resource.id,
+    );
+    assert.equal(handbookIds.includes('germ-theory-of-management'), true);
+    assert.equal(handbookIds.includes('continuum-for-transformation-of-teams'), true);
 
     const continuum = resources.find(
       (resource) => resource.id === 'continuum-for-transformation-of-teams',
     );
     assert.ok(continuum);
     assert.equal(continuum.attribution, 'Dennis Sergent · The Sergent Results Group');
+    assert.deepEqual(continuum.bookIds, ['leaders-handbook']);
     assert.deepEqual(
       permittedFiles(continuum).map((file) => file.url),
       ['/resource-files/continuum-for-transformation-of-teams.pdf'],
