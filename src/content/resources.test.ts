@@ -56,4 +56,29 @@ describe('resource library', () => {
       ],
     );
   });
+
+  test('Tribus-related resources filter by the expected books', () => {
+    const signalsIds = filterResources(resources, { book: 'signals-and-levers' }).map(
+      (resource) => resource.id,
+    );
+    assert.equal(signalsIds.includes('germ-theory-of-management'), true);
+    assert.equal(signalsIds.includes('continuum-for-transformation-of-teams'), false);
+
+    const handbookIds = filterResources(resources, { book: 'leaders-handbook' }).map(
+      (resource) => resource.id,
+    );
+    assert.equal(handbookIds.includes('germ-theory-of-management'), true);
+    assert.equal(handbookIds.includes('continuum-for-transformation-of-teams'), true);
+
+    const continuum = resources.find(
+      (resource) => resource.id === 'continuum-for-transformation-of-teams',
+    );
+    assert.ok(continuum);
+    assert.equal(continuum.attribution, 'Dennis Sergent · The Sergent Results Group');
+    assert.deepEqual(continuum.bookIds, ['leaders-handbook']);
+    assert.deepEqual(
+      permittedFiles(continuum).map((file) => file.url),
+      ['/resource-files/continuum-for-transformation-of-teams.pdf'],
+    );
+  });
 });

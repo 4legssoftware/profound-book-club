@@ -47,6 +47,10 @@ export const resourceBooks = [
   { id: 'win-win', title: 'Win-Win' },
   { id: 'rebels-of-reason', title: 'Rebels of Reason' },
   { id: 'leaders-handbook', title: "The Leader's Handbook" },
+  {
+    id: 'signals-and-levers',
+    title: 'Signals & Levers: Systems Thinking Tools to Unblock Software Delivery',
+  },
 ];
 
 const sergentEntries: {
@@ -167,12 +171,28 @@ const otherResources: Resource[] = [
     },
     description:
       "Myron Tribus compares today's management assumptions to medicine before germ theory: managers look everywhere for the cause of poor results — except their own theory of management.",
-    bookIds: ['leaders-handbook'],
+    bookIds: ['signals-and-levers', 'leaders-handbook'],
     topics: ['Profound Knowledge'],
     files: [
       {
         format: 'PDF',
         url: 'https://www.spcpress.com/ink/pdf/Germ-Theory-of-Management.pdf',
+        permitted: true,
+      },
+    ],
+  },
+  {
+    id: 'continuum-for-transformation-of-teams',
+    title: 'A Continuum for Transformation of Teams',
+    attribution: 'Dennis Sergent · The Sergent Results Group',
+    description:
+      "A one-page table that traces a group from committee to system-thinking design team across meeting style, the language of knowledge ('I don't care' → 'I don't know' → 'let's find out' → 'we have this evidence'), team preparation, decision making, response to coaching, learning, and diagnosis and state (disengaged → system thinkers). Adapted from Myron Tribus's The Germ Theory of Management and a table by Prof. Yoshikazu Tsuda.",
+    bookIds: ['leaders-handbook'],
+    topics: ['Leadership & culture'],
+    files: [
+      {
+        format: 'PDF',
+        url: '/resource-files/continuum-for-transformation-of-teams.pdf',
         permitted: true,
       },
     ],
